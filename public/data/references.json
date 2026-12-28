@@ -1,0 +1,21 @@
+{
+  "collections": [
+    {
+      "id": "civil",
+      "title": "القانون المدني",
+      "summary": "أبحاث وملخصات وعروض في القانون المدني"
+    }
+  ],
+  "references": [
+    {
+      "id": "civil-sample-1",
+      "title": "مرجع تجريبي في القانون المدني",
+      "collection": "civil",
+      "type": "ملخص",
+      "format": "PDF",
+      "badge": "تشريع جزائري سارٍ",
+      "note": "مضاف كأول بطاقة للمراجعة",
+      "url": "files/civil-sample-1.pdf"
+    }
+  ]
+}
