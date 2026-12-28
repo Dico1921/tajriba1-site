@@ -3,200 +3,492 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>زاد الحقوق — البوابة القانونية</title>
+  <title>زاد الحقوق — مكتب المطالعة القانونية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #f7f5f0;
+      --bg: #f6f3ec;
       --surface: #ffffff;
-      --ink: #18181b;
-      --muted: #52525b;
-      --primary: #1e3a5f;
-      --accent: #b45309;
-      --border: #e4e0d8;
+      --surface-alt: #efeae0;
+      --ink: #17191c;
+      --muted: #575c66;
+      --primary: #142c4c;
+      --primary-soft: rgba(20, 44, 76, 0.08);
+      --accent: #a86b18;
+      --accent-soft: rgba(168, 107, 24, 0.12);
+      --border: #dfd8ca;
+      --ok: #1b6b4a;
+      --ok-soft: rgba(27, 107, 74, 0.12);
+      --shadow: 0 10px 30px rgba(20, 44, 76, 0.07);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141c;
+      --surface: #161e29;
+      --surface-alt: #1d2735;
+      --ink: #eef2f6;
+      --muted: #a6b2c2;
+      --primary: #6ea2d8;
+      --primary-soft: rgba(110, 162, 216, 0.14);
+      --accent: #e0a954;
+      --accent-soft: rgba(224, 169, 84, 0.15);
+      --border: #2a3748;
+      --ok: #4cc38a;
+      --ok-soft: rgba(76, 195, 138, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.7;
+      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    h1, h2, h3, .brand-title {
+      font-family: "Amiri", "IBM Plex Sans Arabic", serif;
+      line-height: 1.35;
+    }
+
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: var(--primary);
-      color: #fff;
-      border-bottom: 3px solid var(--accent);
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .topbar::after {
+      content: "";
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
-    .brand strong { font-size: 20px; letter-spacing: 0.2px; }
-    .brand span { font-size: 12px; opacity: 0.85; }
-
-    .nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav a {
+    .seal {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
       color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .nav a:hover { background: rgba(255, 255, 255, 0.22); }
-
-    .layout {
-      max-width: 1120px;
-      margin: 24px auto;
-      padding: 0 20px 48px;
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 24px;
+      place-items: center;
+      font-family: "Amiri", serif;
+      font-size: 20px;
+      flex-shrink: 0;
+      border: 1px solid var(--accent);
     }
 
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--primary);
+    }
+
+    .drawer-toggle { display: none; }
+
+    /* Layout */
+    .shell {
+      max-width: 1220px;
+      margin: 22px auto 56px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 275px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
     }
 
     .sidebar {
+      position: sticky;
+      top: 86px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       padding: 18px;
-      height: fit-content;
+      box-shadow: var(--shadow);
     }
 
     .sidebar h2 {
       margin: 0 0 12px;
-      font-size: 15px;
+      font-size: 19px;
       color: var(--primary);
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
     }
 
+    .filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .filter-btn {
-      display: block;
       width: 100%;
       text-align: right;
       background: transparent;
       border: 1px solid transparent;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 14px;
       color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
       cursor: pointer;
-      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .filter-btn.active,
     .filter-btn:hover {
-      background: #eef3f8;
-      border-color: #cbd5e1;
-      color: var(--primary);
-      font-weight: 600;
+      background: var(--primary-soft);
     }
 
+    .filter-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .pill-count {
+      font-size: 12px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .sidebar-note {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Main desk */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-right: 5px solid var(--primary);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
+      border-right: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      margin: 0 0 8px;
+      margin: 0;
+      font-size: 30px;
+      color: var(--primary);
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .input:focus {
+      outline: 2px solid var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .toolbar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    /* Footer */
+    .footer-bar {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Drawer / Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 20, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .backdrop.open { display: flex; }
+
+    .modal {
+      width: min(680px, 100%);
+      max-height: 86vh;
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
       font-size: 26px;
       color: var(--primary);
     }
 
-    .hero p { margin: 0 0 16px; color: var(--muted); }
+    .checklist {
+      margin: 12px 0 18px;
+      padding-right: 18px;
+    }
 
-    .search-row {
+    .checklist li { margin-bottom: 6px; }
+
+    .modal-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
-    .search-row input {
-      flex: 1;
-      min-width: 220px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 15px;
-      background: var(--bg);
+    /* Mobile Drawer */
+    @media (max-width: 900px) {
+      .drawer-toggle { display: inline-flex; }
+      .shell {
+        grid-template-columns: 1fr;
+        margin-top: 16px;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(300px, 85vw);
+        max-height: 100vh;
+        border-radius: 0;
+        z-index: 70;
+        transform: translateX(105%);
+        transition: transform 0.24s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .controls { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .module {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .module h3 { margin: 0 0 6px; font-size: 17px; }
-    .module p { margin: 0; font-size: 14px; color: var(--muted); }
-
-    .meta-bar {
-      margin-top: 24px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: #eef3f8;
-      color: var(--primary);
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+    @media print {
+      .topbar, .sidebar, .controls, .toolbar-meta, .card-footer .btn, .footer-bar, .backdrop {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; }
+      .shell { display: block; margin: 0; padding: 0; }
+      .card, .hero { box-shadow: none; border-color: #ccc; break-inside: avoid; }
     }
   </style>
 </head>
@@ -204,115 +496,392 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <strong>زاد الحقوق</strong>
-        <span>النسخة التحريرية • Firebase Hosting</span>
+        <div class="seal" aria-hidden="true">ز</div>
+        <div>
+          <h1 class="brand-title">زاد الحقوق</h1>
+          <p class="brand-sub">جامعة التكوين المتواصل – مركز ديدوش مراد</p>
+        </div>
       </div>
-      <nav class="nav" aria-label="التنقل الرئيسي">
-        <a href="#modules">المقاييس</a>
-        <a href="#guides">منهجية التحضير</a>
-        <a href="#status-bar">حالة النشر</a>
-      </nav>
+
+      <div class="topbar-actions">
+        <button id="drawerBtn" class="btn drawer-toggle" type="button" aria-expanded="false">
+          المحاور
+        </button>
+        <button id="themeBtn" class="btn" type="button" aria-label="تبديل المظهر">
+          الوضع الليلي
+        </button>
+        <button id="printBtn" class="btn btn-primary" type="button">
+          طباعة
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <h2>تصفية حسب المحور</h2>
-      <button class="filter-btn active" data-filter="all">الكل</button>
-      <button class="filter-btn" data-filter="civil">القانون المدني</button>
-      <button class="filter-btn" data-filter="public">القانون العام</button>
-      <button class="filter-btn" data-filter="methodology">المنهجية والأنشطة</button>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="تصفية المقاييس">
+      <h2>فهرس المحاور</h2>
+      <div id="filterList" class="filter-list"></div>
+      <div class="sidebar-note">
+        المرجعية: اعتماد المطبوعات والمحاضرات الرسمية للدفعة مع تحديث تدريجي للملخصات.
+      </div>
     </aside>
 
     <main>
       <section class="hero">
-        <h1>مكتب المطالعة القانونية</h1>
-        <p>واجهة جديدة كليًا لتنظيم المحاضرات، ملخصات المطبوعات، والأنشطة التطبيقية دون تشتيت.</p>
-        <div class="search-row">
-          <input id="searchInput" type="search" placeholder="ابحث عن مقياس أو موضوع..." />
+        <div class="hero-top">
+          <div>
+            <h1>مكتب المطالعة القانونية</h1>
+            <p>فهرسة منظمة للمقاييس، المطبوعات، ومنهجية التعليق على القرارات والأحكام.</p>
+          </div>
+          <span class="badge badge-ok">بوابة نشطة</span>
+        </div>
+
+        <div class="controls">
+          <input
+            id="searchInput"
+            class="input"
+            type="search"
+            placeholder="ابحث بالمقياس، السداسي، أو محور المراجعة..."
+            aria-label="بحث في المقاييس"
+          />
+          <select id="semesterSelect" class="input" aria-label="تصفية حسب السداسي">
+            <option value="all">كل السداسيات</option>
+            <option value="S1">السداسي الأول</option>
+            <option value="S2">السداسي الثاني</option>
+            <option value="S3">السداسي الثالث</option>
+          </select>
+          <button id="resetBtn" class="btn" type="button">إعادة ضبط</button>
         </div>
       </section>
 
-      <section id="modules" class="grid" aria-label="قائمة المقاييس">
-        <article class="module" data-category="civil">
-          <div>
-            <span class="tag">مدني</span>
-            <h3>الالتزامات والعقود</h3>
-            <p>أركان العقد، آثار الالتزام، والمسؤولية المدنية مع مخططات مراجعة.</p>
-          </div>
-          <small id="count-civil">جاهز للتحديث</small>
-        </article>
-
-        <article class="module" data-category="public">
-          <div>
-            <span class="tag">عام</span>
-            <h3>القانون الإداري</h3>
-            <p>المرافق العامة، الضبط الإداري، والقرارات الإدارية وفق المقرر.</p>
-          </div>
-          <small>جاهز للتحديث</small>
-        </article>
-
-        <article class="module" data-category="methodology">
-          <div>
-            <span class="tag">منهجية</span>
-            <h3>التعليق على القرارات والأحكام</h3>
-            <p>خطوات استخراج الوقائع، الإشكال القانوني، والمناقشة المنهجية.</p>
-          </div>
-          <small>جاهز للتحديث</small>
-        </article>
-      </section>
-
-      <div id="status-bar" class="meta-bar">
-        <span id="hostInfo">النطاق: جارٍ التحقق...</span>
-        <span id="lastVisit">آخر زيارة: —</span>
+      <div class="toolbar-meta">
+        <span id="resultsCount">جارٍ التحميل...</span>
+        <span id="activeState">المحور: الكل</span>
       </div>
+
+      <section id="modulesGrid" class="grid" aria-live="polite"></section>
+
+      <footer class="footer-bar">
+        <span id="hostMeta">النطاق: —</span>
+        <span id="visitMeta">آخر زيارة: —</span>
+        <button id="clearStorageBtn" class="btn" type="button">مسح ذاكرة الجلسة</button>
+      </footer>
     </main>
+  </div>
+
+  <div id="backdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalBadges" class="card-badges"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button id="closeModalBtn" class="btn" type="button">إغلاق</button>
+      </div>
+      <p id="modalSummary"></p>
+      <h3>محاور المراجعة المركزة</h3>
+      <ul id="modalNotes" class="checklist"></ul>
+      <div class="modal-actions">
+        <button id="copyBtn" class="btn" type="button">نسخ الملخص</button>
+        <button id="modalPrintBtn" class="btn btn-primary" type="button">طباعة المقياس</button>
+      </div>
+    </div>
   </div>
 
   <script>
     (function () {
-      const hostEl = document.getElementById("hostInfo");
-      const visitEl = document.getElementById("lastVisit");
-      const searchEl = document.getElementById("searchInput");
-      const buttons = Array.from(document.querySelectorAll(".filter-btn"));
-      const cards = Array.from(document.querySelectorAll(".module"));
+      const MODULES = [
+        {
+          id: "civil-obligations",
+          title: "الالتزامات والعقود",
+          semester: "S3",
+          axis: "civil",
+          axisLabel: "القانون المدني",
+          status: "محدّث",
+          updatedAt: "ديسمبر 2026",
+          summary: "دراسة مصادر الالتزام، أركان العقد، الجزاءات المدنية، وأحكام المسؤولية التقصيرية.",
+          notes: [
+            "التمييز بين البطلان المطلق والنسبي وآثارهما.",
+            "شروط قيام المسؤولية العقدية مقارنة بالمسؤولية التقصيرية.",
+            "تنفيذ الالتزام عيناً والتعويض القضائي والاتفاقي."
+          ]
+        },
+        {
+          id: "admin-law",
+          title: "القانون الإداري",
+          semester: "S2",
+          axis: "public",
+          axisLabel: "القانون العام",
+          status: "محدّث",
+          updatedAt: "نوفمبر 2026",
+          summary: "تنظيم النشاط الإداري عبر المرافق العامة والضبط الإداري والقرارات الإدارية.",
+          notes: [
+            "أركان القرار الإداري وحالات عيب المشروعية.",
+            "مبادئ سير المرفق العام (الاستمرارية، المساواة، القابلية للتعديل).",
+            "حدود الضبط الإداري والرقابة القضائية."
+          ]
+        },
+        {
+          id: "judicial-commentary",
+          title: "التعليق على القرارات والأحكام",
+          semester: "S3",
+          axis: "methodology",
+          axisLabel: "المنهجية والأنشطة",
+          status: "قيد الإثراء",
+          updatedAt: "ديسمبر 2026",
+          summary: "منهجية تحليل النصوص القضائية من استخلاص الوقائع إلى المناقشة القانونية والتأصيل.",
+          notes: [
+            "صياغة ملخص الوقائع والإجراءات دون إخلال بالتسلسل الزمني.",
+            "تحديد الإشكال القانوني بدقة وربطه بموقف الجهة القضائية.",
+            "بناء خطة تعليق متوازنة بين العرض النظري والتطبيق العملي."
+          ]
+        },
+        {
+          id: "constitutional-law",
+          title: "القانون الدستوري والنظم السياسية",
+          semester: "S1",
+          axis: "public",
+          axisLabel: "القانون العام",
+          status: "محدّث",
+          updatedAt: "أكتوبر 2026",
+          summary: "مبادئ سمو الدستور، الفصل بين السلطات، وآليات الرقابة الدستورية.",
+          notes: [
+            "أساليب نشأة وتعديل الدساتير.",
+            "العلاقة بين السلطتين التنفيذية والتشريعية.",
+            "الضمانات الدستورية للحقوق والحريات."
+          ]
+        }
+      ];
 
-      let activeFilter = "all";
+      const AXES = [
+        { key: "all", label: "الكل" },
+        { key: "civil", label: "القانون المدني" },
+        { key: "public", label: "القانون العام" },
+        { key: "methodology", label: "المنهجية والأنشطة" }
+      ];
 
-      if (hostEl) {
-        hostEl.textContent = "النطاق: " + (window.location.hostname || "محلي");
+      const STORAGE_KEYS = {
+        theme: "zad_theme_v2",
+        visit: "zad_last_visit_v2"
+      };
+
+      const state = {
+        axis: "all",
+        semester: "all",
+        query: "",
+        activeModule: null
+      };
+
+      const els = {
+        filterList: document.getElementById("filterList"),
+        grid: document.getElementById("modulesGrid"),
+        search: document.getElementById("searchInput"),
+        semester: document.getElementById("semesterSelect"),
+        reset: document.getElementById("resetBtn"),
+        resultsCount: document.getElementById("resultsCount"),
+        activeState: document.getElementById("activeState"),
+        hostMeta: document.getElementById("hostMeta"),
+        visitMeta: document.getElementById("visitMeta"),
+        clearStorage: document.getElementById("clearStorageBtn"),
+        themeBtn: document.getElementById("themeBtn"),
+        printBtn: document.getElementById("printBtn"),
+        drawerBtn: document.getElementById("drawerBtn"),
+        sidebar: document.getElementById("sidebar"),
+        backdrop: document.getElementById("backdrop"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalBadges: document.getElementById("modalBadges"),
+        modalSummary: document.getElementById("modalSummary"),
+        modalNotes: document.getElementById("modalNotes"),
+        copyBtn: document.getElementById("copyBtn"),
+        modalPrintBtn: document.getElementById("modalPrintBtn")
+      };
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
       }
 
-      try {
-        const key = "zad_editorial_visit";
-        const prev = localStorage.getItem(key);
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      function applyTheme(theme) {
+        const dark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        els.themeBtn.textContent = dark ? "الوضع النهاري" : "الوضع الليلي";
+        safeSet(STORAGE_KEYS.theme, dark ? "dark" : "light");
+      }
+
+      function initMeta() {
+        els.hostMeta.textContent = "النطاق: " + (window.location.hostname || "محلي");
+        const prev = safeGet(STORAGE_KEYS.visit);
         const now = new Date().toLocaleString("ar-DZ");
-        if (visitEl) visitEl.textContent = prev ? "زيارة سابقة: " + prev : "أول زيارة مسجلة";
-        localStorage.setItem(key, now);
-      } catch (e) {}
+        els.visitMeta.textContent = prev ? "آخر زيارة: " + prev : "أول زيارة مسجلة";
+        safeSet(STORAGE_KEYS.visit, now);
+      }
 
-      function applyFilters() {
-        const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
-        cards.forEach((card) => {
-          const cat = card.getAttribute("data-category");
-          const text = card.textContent.toLowerCase();
-          const matchCat = activeFilter === "all" || cat === activeFilter;
-          const matchQuery = !q || text.includes(q);
-          card.style.display = matchCat && matchQuery ? "" : "none";
+      function renderFilters() {
+        els.filterList.innerHTML = AXES.map((axis) => {
+          const count = axis.key === "all"
+            ? MODULES.length
+            : MODULES.filter((m) => m.axis === axis.key).length;
+          const active = state.axis === axis.key ? "active" : "";
+          return `
+            <button class="filter-btn ${active}" type="button" data-axis="${axis.key}">
+              <span>${axis.label}</span>
+              <span class="pill-count">${count}</span>
+            </button>
+          `;
+        }).join("");
+
+        els.filterList.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.axis = btn.dataset.axis;
+            closeDrawer();
+            render();
+          });
         });
       }
 
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeFilter = btn.getAttribute("data-filter") || "all";
-          buttons.forEach((b) => b.classList.toggle("active", b === btn));
-          applyFilters();
+      function getFilteredModules() {
+        const q = state.query.trim().toLowerCase();
+        return MODULES.filter((m) => {
+          const matchAxis = state.axis === "all" || m.axis === state.axis;
+          const matchSem = state.semester === "all" || m.semester === state.semester;
+          const haystack = `${m.title} ${m.axisLabel} ${m.summary} ${m.notes.join(" ")}`.toLowerCase();
+          const matchQuery = !q || haystack.includes(q);
+          return matchAxis && matchSem && matchQuery;
         });
+      }
+
+      function render() {
+        renderFilters();
+        const items = getFilteredModules();
+        const axisObj = AXES.find((a) => a.key === state.axis);
+        els.activeState.textContent = "المحور: " + (axisObj ? axisObj.label : "الكل");
+        els.resultsCount.textContent = `عدد المقاييس المطابقة: ${items.length} من ${MODULES.length}`;
+
+        if (!items.length) {
+          els.grid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <h3>لا توجد نتائج مطابقة</h3>
+              <p>جرّب عبارة بحث أخرى أو أعد ضبط المحاور والسداسي.</p>
+              <button id="emptyResetBtn" class="btn btn-primary" type="button">إعادة ضبط الفلاتر</button>
+            </div>
+          `;
+          const emptyReset = document.getElementById("emptyResetBtn");
+          if (emptyReset) emptyReset.addEventListener("click", resetFilters);
+          return;
+        }
+
+        els.grid.innerHTML = items.map((m) => `
+          <article class="card">
+            <div>
+              <div class="card-badges">
+                <span class="badge">${m.axisLabel}</span>
+                <span class="badge badge-ok">${m.semester}</span>
+              </div>
+              <h3>${m.title}</h3>
+              <p>${m.summary}</p>
+            </div>
+            <div class="card-footer">
+              <span>تحديث: ${m.updatedAt}</span>
+              <button class="btn" type="button" data-open="${m.id}">مطالعة</button>
+            </div>
+          </article>
+        `).join("");
+
+        els.grid.querySelectorAll("[data-open]").forEach((btn) => {
+          btn.addEventListener("click", () => openModal(btn.dataset.open));
+        });
+      }
+
+      function openModal(id) {
+        const item = MODULES.find((m) => m.id === id);
+        if (!item) return;
+        state.activeModule = item;
+        els.modalTitle.textContent = item.title;
+        els.modalBadges.innerHTML = `
+          <span class="badge">${item.axisLabel}</span>
+          <span class="badge badge-ok">${item.semester}</span>
+          <span class="badge">${item.status}</span>
+        `;
+        els.modalSummary.textContent = item.summary;
+        els.modalNotes.innerHTML = item.notes.map((n) => `<li>${n}</li>`).join("");
+        els.backdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        els.backdrop.classList.remove("open");
+        state.activeModule = null;
+      }
+
+      function closeDrawer() {
+        els.sidebar.classList.remove("open");
+        els.drawerBtn.setAttribute("aria-expanded", "false");
+      }
+
+      function resetFilters() {
+        state.axis = "all";
+        state.semester = "all";
+        state.query = "";
+        els.search.value = "";
+        els.semester.value = "all";
+        render();
+      }
+
+      els.search.addEventListener("input", (e) => {
+        state.query = e.target.value;
+        render();
       });
 
-      if (searchEl) {
-        searchEl.addEventListener("input", applyFilters);
-      }
+      els.semester.addEventListener("change", (e) => {
+        state.semester = e.target.value;
+        render();
+      });
+
+      els.reset.addEventListener("click", resetFilters);
+
+      els.themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      els.printBtn.addEventListener("click", () => window.print());
+      els.modalPrintBtn.addEventListener("click", () => window.print());
+
+      els.drawerBtn.addEventListener("click", () => {
+        const isOpen = els.sidebar.classList.toggle("open");
+        els.drawerBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      els.closeModalBtn.addEventListener("click", closeModal);
+      els.backdrop.addEventListener("click", (e) => {
+        if (e.target === els.backdrop) closeModal();
+      });
+
+      els.copyBtn.addEventListener("click", async () => {
+        if (!state.activeModule) return;
+        const m = state.activeModule;
+        const text = `${m.title} (${m.axisLabel} - ${m.semester})\n${m.summary}\n- ${m.notes.join("\n- ")}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          els.copyBtn.textContent = "تم النسخ";
+          setTimeout(() => { els.copyBtn.textContent = "نسخ الملخص"; }, 1600);
+        } catch (_) {}
+      });
+
+      els.clearStorage.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.visit);
+          localStorage.removeItem(STORAGE_KEYS.theme);
+        } catch (_) {}
+        els.visitMeta.textContent = "تم مسح ذاكرة الجلسة";
+      });
+
+      applyTheme(safeGet(STORAGE_KEYS.theme) === "dark" ? "dark" : "light");
+      initMeta();
+      render();
     })();
   </script>
 </body>
