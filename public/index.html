@@ -3,108 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>زاد الحقوق — تجربة Firebase</title>
+  <title>زاد الحقوق — البوابة القانونية</title>
   <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --primary: #1e3a5f;
+      --accent: #b45309;
+      --border: #e4e0d8;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: #f4f6f8;
-      color: #1f2937;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      padding: 16px;
-    }
-    .card {
-      width: 100%;
-      max-width: 520px;
-      background: #fff;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
-      border-top: 5px solid #0f766e;
-    }
-    .badge {
-      display: inline-block;
-      background: #ccfbf1;
-      color: #0f766e;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
-    p {
-      margin: 0 0 16px;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.7;
-      color: #4b5563;
     }
-    .box {
-      background: #f8fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-    button {
-      background: #0f766e;
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
       color: #fff;
-      border: 0;
-      padding: 10px 16px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand strong { font-size: 20px; letter-spacing: 0.2px; }
+    .brand span { font-size: 12px; opacity: 0.85; }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav a:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .layout {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      height: fit-content;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .filter-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #eef3f8;
+      border-color: #cbd5e1;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: var(--primary);
+    }
+
+    .hero p { margin: 0 0 16px; color: var(--muted); }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 15px;
-      cursor: pointer;
+      background: var(--bg);
     }
-    button:hover {
-      background: #115e59;
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .module {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .module h3 { margin: 0 0 6px; font-size: 17px; }
+    .module p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .meta-bar {
+      margin-top: 24px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #eef3f8;
+      color: var(--primary);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">Tajriba1 • Firebase Hosting</span>
-    <h1>زاد الحقوق</h1>
-    <p>هذه أول صفحة مستقلة تُرفع على Firebase Hosting بعيدًا عن قالب Blogger.</p>
-    <div class="box" id="status">الحالة: جاهز للاختبار المحلي</div>
-    <button type="button" id="testBtn">اختبر الصفحة</button>
-  </main>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <strong>زاد الحقوق</strong>
+        <span>النسخة التحريرية • Firebase Hosting</span>
+      </div>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="#modules">المقاييس</a>
+        <a href="#guides">منهجية التحضير</a>
+        <a href="#status-bar">حالة النشر</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>تصفية حسب المحور</h2>
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="civil">القانون المدني</button>
+      <button class="filter-btn" data-filter="public">القانون العام</button>
+      <button class="filter-btn" data-filter="methodology">المنهجية والأنشطة</button>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <h1>مكتب المطالعة القانونية</h1>
+        <p>واجهة جديدة كليًا لتنظيم المحاضرات، ملخصات المطبوعات، والأنشطة التطبيقية دون تشتيت.</p>
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="ابحث عن مقياس أو موضوع..." />
+        </div>
+      </section>
+
+      <section id="modules" class="grid" aria-label="قائمة المقاييس">
+        <article class="module" data-category="civil">
+          <div>
+            <span class="tag">مدني</span>
+            <h3>الالتزامات والعقود</h3>
+            <p>أركان العقد، آثار الالتزام، والمسؤولية المدنية مع مخططات مراجعة.</p>
+          </div>
+          <small id="count-civil">جاهز للتحديث</small>
+        </article>
+
+        <article class="module" data-category="public">
+          <div>
+            <span class="tag">عام</span>
+            <h3>القانون الإداري</h3>
+            <p>المرافق العامة، الضبط الإداري، والقرارات الإدارية وفق المقرر.</p>
+          </div>
+          <small>جاهز للتحديث</small>
+        </article>
+
+        <article class="module" data-category="methodology">
+          <div>
+            <span class="tag">منهجية</span>
+            <h3>التعليق على القرارات والأحكام</h3>
+            <p>خطوات استخراج الوقائع، الإشكال القانوني، والمناقشة المنهجية.</p>
+          </div>
+          <small>جاهز للتحديث</small>
+        </article>
+      </section>
+
+      <div id="status-bar" class="meta-bar">
+        <span id="hostInfo">النطاق: جارٍ التحقق...</span>
+        <span id="lastVisit">آخر زيارة: —</span>
+      </div>
+    </main>
+  </div>
 
   <script>
-    const STORAGE_KEY = "tajriba1_status_v1";
-    let attempts = 0;
+    (function () {
+      const hostEl = document.getElementById("hostInfo");
+      const visitEl = document.getElementById("lastVisit");
+      const searchEl = document.getElementById("searchInput");
+      const buttons = Array.from(document.querySelectorAll(".filter-btn"));
+      const cards = Array.from(document.querySelectorAll(".module"));
 
-    function renderStatus(text) {
-      const el = document.getElementById("status");
-      if (el) el.textContent = text;
-    }
+      let activeFilter = "all";
 
-    function checkEnv() {
-      attempts += 1;
-      const time = new Date().toLocaleTimeString("ar-DZ");
-      const msg = "يعمل على النطاق: " + window.location.hostname + " | محاولة #" + attempts + " (" + time + ")";
-      renderStatus(msg);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ attempts, msg }));
-      } catch (e) {}
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const btn = document.getElementById("testBtn");
-      if (btn) btn.addEventListener("click", checkEnv);
+      if (hostEl) {
+        hostEl.textContent = "النطاق: " + (window.location.hostname || "محلي");
+      }
 
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (saved && saved.msg) {
-          attempts = Number(saved.attempts) || 0;
-          renderStatus(saved.msg);
-        }
+        const key = "zad_editorial_visit";
+        const prev = localStorage.getItem(key);
+        const now = new Date().toLocaleString("ar-DZ");
+        if (visitEl) visitEl.textContent = prev ? "زيارة سابقة: " + prev : "أول زيارة مسجلة";
+        localStorage.setItem(key, now);
       } catch (e) {}
-    });
+
+      function applyFilters() {
+        const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          const text = card.textContent.toLowerCase();
+          const matchCat = activeFilter === "all" || cat === activeFilter;
+          const matchQuery = !q || text.includes(q);
+          card.style.display = matchCat && matchQuery ? "" : "none";
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter") || "all";
+          buttons.forEach((b) => b.classList.toggle("active", b === btn));
+          applyFilters();
+        });
+      });
+
+      if (searchEl) {
+        searchEl.addEventListener("input", applyFilters);
+      }
+    })();
   </script>
 </body>
 </html>
