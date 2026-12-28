@@ -8,7 +8,7 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: #f4f6f9;
+      background: #f4f6f8;
       color: #1f2937;
       display: grid;
       place-items: center;
@@ -44,7 +44,7 @@
       color: #4b5563;
     }
     .box {
-      background: #f9fafb;
+      background: #f8fafb;
       border: 1px solid #e5e7eb;
       border-radius: 10px;
       padding: 12px 14px;
@@ -71,14 +71,40 @@
     <h1>زاد الحقوق</h1>
     <p>هذه أول صفحة مستقلة تُرفع على Firebase Hosting بعيدًا عن قالب Blogger.</p>
     <div class="box" id="status">الحالة: جاهز للاختبار المحلي</div>
-    <button type="button" onclick="checkEnv()">اختبر الصفحة</button>
+    <button type="button" id="testBtn">اختبر الصفحة</button>
   </main>
 
   <script>
-    function checkEnv() {
+    const STORAGE_KEY = "tajriba1_status_v1";
+    let attempts = 0;
+
+    function renderStatus(text) {
       const el = document.getElementById("status");
-      el.textContent = "يعمل على النطاق: " + window.location.hostname;
+      if (el) el.textContent = text;
     }
+
+    function checkEnv() {
+      attempts += 1;
+      const time = new Date().toLocaleTimeString("ar-DZ");
+      const msg = "يعمل على النطاق: " + window.location.hostname + " | محاولة #" + attempts + " (" + time + ")";
+      renderStatus(msg);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ attempts, msg }));
+      } catch (e) {}
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("testBtn");
+      if (btn) btn.addEventListener("click", checkEnv);
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && saved.msg) {
+          attempts = Number(saved.attempts) || 0;
+          renderStatus(saved.msg);
+        }
+      } catch (e) {}
+    });
   </script>
 </body>
 </html>
