@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زاد الحقوق — تجربة Firebase</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+      border-top: 5px solid #0f766e;
+    }
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    p {
+      margin: 0 0 16px;
+      line-height: 1.7;
+      color: #4b5563;
+    }
+    .box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    button {
+      background: #0f766e;
+      color: #fff;
+      border: 0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #115e59;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Tajriba1 • Firebase Hosting</span>
+    <h1>زاد الحقوق</h1>
+    <p>هذه أول صفحة مستقلة تُرفع على Firebase Hosting بعيدًا عن قالب Blogger.</p>
+    <div class="box" id="status">الحالة: جاهز للاختبار المحلي</div>
+    <button type="button" onclick="checkEnv()">اختبر الصفحة</button>
+  </main>
+
+  <script>
+    function checkEnv() {
+      const el = document.getElementById("status");
+      el.textContent = "يعمل على النطاق: " + window.location.hostname;
+    }
+  </script>
+</body>
+</html>
