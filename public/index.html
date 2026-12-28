@@ -3,823 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>زاد الحقوق — المنصة القانونية</title>
+  <title>زاد الحقوق — فهرس القضايا والمقاييس</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-subtle: #eef2f6;
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-2: #172033;
+      --ink: #e5e7eb;
+      --muted: #9ca3af;
+      --line: #263248;
+      --brand: #22d3ee;
+      --brand-2: #6366f1;
+      --ok: #10b981;
+    }
+    [data-theme="light"] {
+      --bg: #eef2f7;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
       --ink: #0f172a;
       --muted: #475569;
-      --primary: #0f4c81;
-      --primary-soft: rgba(15, 76, 129, 0.09);
-      --accent: #0ea5e9;
-      --accent-soft: rgba(14, 165, 233, 0.12);
-      --border: #e2e8f0;
+      --line: #cbd5e1;
+      --brand: #0284c7;
+      --brand-2: #4f46e5;
       --ok: #059669;
-      --ok-soft: rgba(5, 150, 105, 0.12);
-      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
-      --radius: 16px;
     }
-
-    [data-theme="dark"] {
-      --bg: #0b111b;
-      --surface: #121b29;
-      --surface-subtle: #1a2538;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-soft: rgba(56, 189, 248, 0.14);
-      --accent: #818cf8;
-      --accent-soft: rgba(129, 140, 248, 0.15);
-      --border: #243247;
-      --ok: #34d399;
-      --ok-soft: rgba(52, 211, 153, 0.14);
-      --shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
-    }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
-      background: var(--bg);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(34,211,238,.12), transparent 40%), var(--bg);
       color: var(--ink);
-      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      min-height: 100vh;
     }
-
-    /* Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--surface) 84%, transparent);
-      border-bottom: 1px solid var(--border);
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      padding: 14px 18px; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--panel); position: sticky; top: 12px; z-index: 20;
     }
-
-    .topbar-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; white-space: nowrap; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+    .actions { display: flex; gap: 8px; }
+    button, select, input {
+      font-family: inherit; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--panel-2); color: var(--ink); padding: 9px 13px; font-size: 13.5px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border: none; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 10px; scrollbar-width: none; }
+    .tab { white-space: nowrap; background: var(--panel); }
+    .tab.active { background: var(--brand); color: #061018; border-color: transparent; }
+    .bar { display: grid; grid-template-columns: 1fr 180px auto; gap: 10px; margin: 8px 0 16px; }
+    .table-box { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--line); font-size: 14px; }
+    th { color: var(--muted); font-size: 12.5px; background: var(--panel-2); }
+    tr:last-child td { border-bottom: none; }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; background: rgba(34,211,238,.14); color: var(--brand); font-weight: 600; }
+    .tag.ok { background: rgba(16,185,129,.15); color: var(--ok); }
+    .drawer { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .drawer.open { display: flex; }
+    .sheet { width: min(640px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+    .foot { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12.5px; }
+    @media (max-width: 720px) {
+      .bar { grid-template-columns: 1fr; }
+      th:nth-child(3), td:nth-child(3) { display: none; }
     }
-
-    .mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
-
-    .drawer-toggle { display: none; }
-
-    /* Shell */
-    .shell {
-      max-width: 1240px;
-      margin: 26px auto 64px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 26px;
-      align-items: start;
-    }
-
-    .sidebar {
-      position: sticky;
-      top: 84px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .sidebar h2 {
-      margin: 0 0 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .filter-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .filter-btn {
-      width: 100%;
-      text-align: right;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--ink);
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
-
-    .filter-btn:hover { background: var(--surface-subtle); }
-
-    .filter-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .pill-count {
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--muted);
-    }
-
-    .sidebar-note {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Hero */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: flex-start;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(22px, 3vw, 30px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
-    }
-
-    .input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 14.5px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-
-    .toolbar-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-    }
-
-    .card-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .badge {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--primary);
-    }
-
-    .badge-ok {
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 36px 20px;
-      text-align: center;
-    }
-
-    .footer-bar {
-      margin-top: 26px;
-      padding: 14px 18px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* Modal */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.6);
-      backdrop-filter: blur(6px);
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .backdrop.open { display: flex; }
-
-    .modal {
-      width: min(680px, 100%);
-      max-height: 86vh;
-      overflow: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .modal-head h2 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .checklist {
-      margin: 12px 0 18px;
-      padding-right: 18px;
-    }
-
-    .checklist li { margin-bottom: 6px; }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-
-    @media (max-width: 900px) {
-      .drawer-toggle { display: inline-flex; }
-      .shell { grid-template-columns: 1fr; margin-top: 16px; }
-      .sidebar {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: min(300px, 85vw);
-        max-height: 100vh;
-        border-radius: 0;
-        z-index: 70;
-        transform: translateX(105%);
-        transition: transform 0.24s ease;
-      }
-      .sidebar.open { transform: translateX(0); }
-      .controls { grid-template-columns: 1fr; }
-      .brand-sub { display: none; }
-    }
-
     @media print {
-      .topbar, .sidebar, .controls, .toolbar-meta, .card-footer .btn, .footer-bar, .backdrop {
-        display: none !important;
-      }
-      body { background: #fff; color: #000; }
-      .shell { display: block; margin: 0; padding: 0; }
-      .card, .hero { box-shadow: none; border-color: #cbd5e1; break-inside: avoid; }
+      .nav, .tabs, .bar, .foot, .drawer, .open-btn { display: none !important; }
+      body, .table-box, th, td { background: #fff !important; color: #000 !important; border-color: #ccc !important; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="mark" aria-hidden="true">ز</div>
-        <div>
-          <h1 class="brand-title">زاد الحقوق</h1>
-          <p class="brand-sub">جامعة التكوين المتواصل – مركز ديدوش مراد</p>
-        </div>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand"><span class="dot"></span><span>زاد الحقوق · ديدوش مراد</span></div>
+      <div class="actions">
+        <button id="themeBtn" type="button">فاتح</button>
+        <button id="printBtn" class="primary" type="button">طباعة الفهرس</button>
       </div>
+    </header>
 
-      <div class="topbar-actions">
-        <button id="drawerBtn" class="btn drawer-toggle" type="button" aria-expanded="false">المحاور</button>
-        <button id="themeBtn" class="btn" type="button" aria-label="تبديل المظهر">داكن</button>
-        <button id="printBtn" class="btn btn-primary" type="button">طباعة</button>
-      </div>
+    <nav id="tabs" class="tabs" aria-label="المحاور"></nav>
+
+    <div class="bar">
+      <input id="q" type="search" placeholder="ابحث في المقاييس، المحاور، أو النقاط..." />
+      <select id="sem">
+        <option value="all">كل السداسيات</option>
+        <option value="S1">السداسي 1</option>
+        <option value="S2">السداسي 2</option>
+        <option value="S3">السداسي 3</option>
+      </select>
+      <button id="resetBtn" type="button">إعادة ضبط</button>
     </div>
-  </header>
 
-  <div class="shell">
-    <aside id="sidebar" class="sidebar" aria-label="تصفية المقاييس">
-      <h2>المحاور</h2>
-      <div id="filterList" class="filter-list"></div>
-      <div class="sidebar-note">
-        فهرس رقمي سريع للمقاييس والمطبوعات والأنشطة التطبيقية.
-      </div>
-    </aside>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>المقياس</th>
+            <th>المحور</th>
+            <th>التحديث</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
 
-    <main>
-      <section class="hero">
-        <div class="hero-top">
-          <div>
-            <h1>مركز المطالعة القانونية</h1>
-            <p>وصول فوري للمحاضرات، الملخصات، ومنهجية التعليق على القرارات والأحكام.</p>
-          </div>
-          <span class="badge badge-ok">محدّث</span>
-        </div>
-
-        <div class="controls">
-          <input
-            id="searchInput"
-            class="input"
-            type="search"
-            placeholder="ابحث بمقياس، سداسي، أو محور..."
-            aria-label="بحث في المقاييس"
-          />
-          <select id="semesterSelect" class="input" aria-label="تصفية حسب السداسي">
-            <option value="all">كل السداسيات</option>
-            <option value="S1">السداسي الأول</option>
-            <option value="S2">السداسي الثاني</option>
-            <option value="S3">السداسي الثالث</option>
-          </select>
-          <button id="resetBtn" class="btn" type="button">إعادة ضبط</button>
-        </div>
-      </section>
-
-      <div class="toolbar-meta">
-        <span id="resultsCount">جارٍ التحميل...</span>
-        <span id="activeState">المحور: الكل</span>
-      </div>
-
-      <section id="modulesGrid" class="grid" aria-live="polite"></section>
-
-      <footer class="footer-bar">
-        <span id="hostMeta">النطاق: —</span>
-        <span id="visitMeta">آخر زيارة: —</span>
-        <button id="clearStorageBtn" class="btn" type="button">مسح الذاكرة</button>
-      </footer>
-    </main>
+    <footer class="foot">
+      <span id="metaHost"></span>
+      <span id="metaVisit"></span>
+      <button id="clearBtn" type="button">مسح الذاكرة</button>
+    </footer>
   </div>
 
-  <div id="backdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-head">
+  <div id="drawer" class="drawer" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:start;">
         <div>
-          <div id="modalBadges" class="card-badges"></div>
-          <h2 id="modalTitle"></h2>
+          <span id="dTag" class="tag"></span>
+          <h2 id="dTitle" style="margin:8px 0 6px;"></h2>
         </div>
-        <button id="closeModalBtn" class="btn" type="button">إغلاق</button>
+        <button id="closeBtn" type="button">إغلاق</button>
       </div>
-      <p id="modalSummary"></p>
-      <h3>نقاط المراجعة</h3>
-      <ul id="modalNotes" class="checklist"></ul>
-      <div class="modal-actions">
-        <button id="copyBtn" class="btn" type="button">نسخ الملخص</button>
-        <button id="modalPrintBtn" class="btn btn-primary" type="button">طباعة</button>
+      <p id="dSummary" style="color:var(--muted);"></p>
+      <ul id="dNotes" style="padding-right:18px;line-height:1.9;"></ul>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+        <button id="copyBtn" type="button">نسخ</button>
+        <button onclick="window.print()" class="primary" type="button">طباعة</button>
       </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      const MODULES = [
-        {
-          id: "civil-obligations",
-          title: "الالتزامات والعقود",
-          semester: "S3",
-          axis: "civil",
-          axisLabel: "القانون المدني",
-          status: "محدّث",
-          updatedAt: "ديسمبر 2026",
-          summary: "مصادر الالتزام، أركان العقد، الجزاءات المدنية، والمسؤولية التقصيرية.",
-          notes: [
-            "التمييز بين البطلان المطلق والنسبي وآثارهما.",
-            "شروط قيام المسؤولية العقدية مقارنة بالمسؤولية التقصيرية.",
-            "تنفيذ الالتزام عيناً والتعويض القضائي والاتفاقي."
-          ]
-        },
-        {
-          id: "admin-law",
-          title: "القانون الإداري",
-          semester: "S2",
-          axis: "public",
-          axisLabel: "القانون العام",
-          status: "محدّث",
-          updatedAt: "نوفمبر 2026",
-          summary: "المرافق العامة، الضبط الإداري، والقرارات الإدارية.",
-          notes: [
-            "أركان القرار الإداري وحالات عيب المشروعية.",
-            "مبادئ سير المرفق العام وضمانات الانتفاع.",
-            "حدود الضبط الإداري والرقابة القضائية."
-          ]
-        },
-        {
-          id: "judicial-commentary",
-          title: "التعليق على القرارات والأحكام",
-          semester: "S3",
-          axis: "methodology",
-          axisLabel: "المنهجية والأنشطة",
-          status: "قيد الإثراء",
-          updatedAt: "ديسمبر 2026",
-          summary: "تحليل النصوص القضائية من استخلاص الوقائع إلى المناقشة والتأصيل.",
-          notes: [
-            "صياغة ملخص الوقائع والإجراءات بتسلسل دقيق.",
-            "تحديد الإشكال القانوني وربطه بموقف الجهة القضائية.",
-            "بناء خطة تعليق متوازنة بين النظرية والتطبيق."
-          ]
-        },
-        {
-          id: "constitutional-law",
-          title: "القانون الدستوري والنظم السياسية",
-          semester: "S1",
-          axis: "public",
-          axisLabel: "القانون العام",
-          status: "محدّث",
-          updatedAt: "أكتوبر 2026",
-          summary: "سمو الدستور، الفصل بين السلطات، وآليات الرقابة الدستورية.",
-          notes: [
-            "أساليب نشأة وتعديل الدساتير.",
-            "العلاقة بين السلطتين التنفيذية والتشريعية.",
-            "الضمانات الدستورية للحقوق والحريات."
-          ]
-        }
-      ];
+    const DATA = [
+      { id: "civ", title: "الالتزامات والعقود", sem: "S3", axis: "القانون المدني", updated: "ديسمبر 2026", summary: "مصادر الالتزام، أركان العقد، الجزاءات المدنية، والمسؤولية التقصيرية.", notes: ["البطلان المطلق والنسبي.", "المسؤولية العقدية مقابل التقصيرية.", "التنفيذ العيني والتعويض."] },
+      { id: "adm", title: "القانون الإداري", sem: "S2", axis: "القانون العام", updated: "نوفمبر 2026", summary: "المرافق العامة، الضبط الإداري، والقرارات الإدارية.", notes: ["أركان القرار الإداري.", "مبادئ المرفق العام.", "الرقابة القضائية."] },
+      { id: "com", title: "التعليق على القرارات والأحكام", sem: "S3", axis: "المنهجية", updated: "ديسمبر 2026", summary: "تحليل النصوص القضائية من الوقائع إلى التأصيل القانوني.", notes: ["ملخص الوقائع والإجراءات.", "تحديد الإشكال القانوني.", "خطة التعليق المتوازنة."] },
+      { id: "con", title: "القانون الدستوري والنظم السياسية", sem: "S1", axis: "القانون العام", updated: "أكتوبر 2026", summary: "سمو الدستور، الفصل بين السلطات، والرقابة الدستورية.", notes: ["تعديل الدساتير.", "العلاقة بين السلطات.", "الضمانات الدستورية."] }
+    ];
+    const AXES = ["الكل", "القانون المدني", "القانون العام", "المنهجية"];
+    const KEY_T = "zad_theme_v4", KEY_V = "zad_visit_v4";
+    let state = { axis: "الكل", sem: "all", q: "", cur: null };
 
-      const AXES = [
-        { key: "all", label: "الكل" },
-        { key: "civil", label: "القانون المدني" },
-        { key: "public", label: "القانون العام" },
-        { key: "methodology", label: "المنهجية والأنشطة" }
-      ];
+    const safeGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+    const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
-      const STORAGE_KEYS = { theme: "zad_theme_v3", visit: "zad_last_visit_v3" };
-      const state = { axis: "all", semester: "all", query: "", activeModule: null };
+    function setTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "فاتح" : "داكن";
+      safeSet(KEY_T, t);
+    }
 
-      const els = {
-        filterList: document.getElementById("filterList"),
-        grid: document.getElementById("modulesGrid"),
-        search: document.getElementById("searchInput"),
-        semester: document.getElementById("semesterSelect"),
-        reset: document.getElementById("resetBtn"),
-        resultsCount: document.getElementById("resultsCount"),
-        activeState: document.getElementById("activeState"),
-        hostMeta: document.getElementById("hostMeta"),
-        visitMeta: document.getElementById("visitMeta"),
-        clearStorage: document.getElementById("clearStorageBtn"),
-        themeBtn: document.getElementById("themeBtn"),
-        printBtn: document.getElementById("printBtn"),
-        drawerBtn: document.getElementById("drawerBtn"),
-        sidebar: document.getElementById("sidebar"),
-        backdrop: document.getElementById("backdrop"),
-        closeModalBtn: document.getElementById("closeModalBtn"),
-        modalTitle: document.getElementById("modalTitle"),
-        modalBadges: document.getElementById("modalBadges"),
-        modalSummary: document.getElementById("modalSummary"),
-        modalNotes: document.getElementById("modalNotes"),
-        copyBtn: document.getElementById("copyBtn"),
-        modalPrintBtn: document.getElementById("modalPrintBtn")
-      };
+    function renderTabs() {
+      tabs.innerHTML = AXES.map(a => `<button class="tab ${state.axis === a ? "active" : ""}" data-a="${a}">${a}</button>`).join("");
+      tabs.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.axis = b.dataset.a; render(); });
+    }
 
-      const safeGet = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
-      const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+    function render() {
+      renderTabs();
+      const q = state.q.trim().toLowerCase();
+      const list = DATA.filter(d =>
+        (state.axis === "الكل" || d.axis === state.axis) &&
+        (state.sem === "all" || d.sem === state.sem) &&
+        (!q || `${d.title} ${d.axis} ${d.summary} ${d.notes.join(" ")}`.toLowerCase().includes(q))
+      );
+      rows.innerHTML = list.length ? list.map(d => `
+        <tr>
+          <td><strong>${d.title}</strong> <span class="tag ok">${d.sem}</span></td>
+          <td><span class="tag">${d.axis}</span></td>
+          <td style="color:var(--muted)">${d.updated}</td>
+          <td><button class="open-btn" data-id="${d.id}">مطالعة</button></td>
+        </tr>
+      `).join("") : `<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--muted)">لا توجد نتائج مطابقة</td></tr>`;
+      rows.querySelectorAll(".open-btn").forEach(b => b.onclick = () => openDrawer(b.dataset.id));
+    }
 
-      function applyTheme(theme) {
-        const dark = theme === "dark";
-        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-        els.themeBtn.textContent = dark ? "فاتح" : "داكن";
-        safeSet(STORAGE_KEYS.theme, dark ? "dark" : "light");
-      }
+    function openDrawer(id) {
+      const d = DATA.find(x => x.id === id); if (!d) return;
+      state.cur = d;
+      dTag.textContent = `${d.axis} · ${d.sem}`;
+      dTitle.textContent = d.title;
+      dSummary.textContent = d.summary;
+      dNotes.innerHTML = d.notes.map(n => `<li>${n}</li>`).join("");
+      drawer.classList.add("open");
+    }
 
-      function initMeta() {
-        els.hostMeta.textContent = "النطاق: " + (window.location.hostname || "محلي");
-        const prev = safeGet(STORAGE_KEYS.visit);
-        const now = new Date().toLocaleString("ar-DZ");
-        els.visitMeta.textContent = prev ? "آخر زيارة: " + prev : "أول زيارة مسجلة";
-        safeSet(STORAGE_KEYS.visit, now);
-      }
+    q.oninput = e => { state.q = e.target.value; render(); };
+    sem.onchange = e => { state.sem = e.target.value; render(); };
+    resetBtn.onclick = () => { state.axis = "الكل"; state.sem = "all"; state.q = ""; q.value = ""; sem.value = "all"; render(); };
+    themeBtn.onclick = () => setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
+    printBtn.onclick = () => window.print();
+    closeBtn.onclick = () => drawer.classList.remove("open");
+    drawer.onclick = e => { if (e.target === drawer) drawer.classList.remove("open"); };
+    copyBtn.onclick = async () => {
+      if (!state.cur) return;
+      const d = state.cur;
+      await navigator.clipboard?.writeText(`${d.title}\n${d.summary}\n- ${d.notes.join("\n- ")}`);
+      copyBtn.textContent = "تم النسخ";
+      setTimeout(() => copyBtn.textContent = "نسخ", 1400);
+    };
+    clearBtn.onclick = () => { try { localStorage.removeItem(KEY_T); localStorage.removeItem(KEY_V); } catch {} metaVisit.textContent = "تم مسح الذاكرة"; };
 
-      function renderFilters() {
-        els.filterList.innerHTML = AXES.map((axis) => {
-          const count = axis.key === "all"
-            ? MODULES.length
-            : MODULES.filter((m) => m.axis === axis.key).length;
-          return `
-            <button class="filter-btn ${state.axis === axis.key ? "active" : ""}" type="button" data-axis="${axis.key}">
-              <span>${axis.label}</span>
-              <span class="pill-count">${count}</span>
-            </button>
-          `;
-        }).join("");
-
-        els.filterList.querySelectorAll(".filter-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.axis = btn.dataset.axis;
-            closeDrawer();
-            render();
-          });
-        });
-      }
-
-      function getFilteredModules() {
-        const q = state.query.trim().toLowerCase();
-        return MODULES.filter((m) => {
-          const matchAxis = state.axis === "all" || m.axis === state.axis;
-          const matchSem = state.semester === "all" || m.semester === state.semester;
-          const haystack = `${m.title} ${m.axisLabel} ${m.summary} ${m.notes.join(" ")}`.toLowerCase();
-          return matchAxis && matchSem && (!q || haystack.includes(q));
-        });
-      }
-
-      function render() {
-        renderFilters();
-        const items = getFilteredModules();
-        const axisObj = AXES.find((a) => a.key === state.axis);
-        els.activeState.textContent = "المحور: " + (axisObj ? axisObj.label : "الكل");
-        els.resultsCount.textContent = `النتائج: ${items.length} من ${MODULES.length}`;
-
-        if (!items.length) {
-          els.grid.innerHTML = `
-            <div class="empty-state" style="grid-column: 1 / -1;">
-              <h3>لا توجد نتائج مطابقة</h3>
-              <p>جرّب كلمة أخرى أو أعد ضبط الفلاتر.</p>
-              <button id="emptyResetBtn" class="btn btn-primary" type="button">إعادة ضبط</button>
-            </div>
-          `;
-          document.getElementById("emptyResetBtn")?.addEventListener("click", resetFilters);
-          return;
-        }
-
-        els.grid.innerHTML = items.map((m) => `
-          <article class="card">
-            <div>
-              <div class="card-badges">
-                <span class="badge">${m.axisLabel}</span>
-                <span class="badge badge-ok">${m.semester}</span>
-              </div>
-              <h3>${m.title}</h3>
-              <p>${m.summary}</p>
-            </div>
-            <div class="card-footer">
-              <span>${m.updatedAt}</span>
-              <button class="btn" type="button" data-open="${m.id}">فتح</button>
-            </div>
-          </article>
-        `).join("");
-
-        els.grid.querySelectorAll("[data-open]").forEach((btn) => {
-          btn.addEventListener("click", () => openModal(btn.dataset.open));
-        });
-      }
-
-      function openModal(id) {
-        const item = MODULES.find((m) => m.id === id);
-        if (!item) return;
-        state.activeModule = item;
-        els.modalTitle.textContent = item.title;
-        els.modalBadges.innerHTML = `
-          <span class="badge">${item.axisLabel}</span>
-          <span class="badge badge-ok">${item.semester}</span>
-          <span class="badge">${item.status}</span>
-        `;
-        els.modalSummary.textContent = item.summary;
-        els.modalNotes.innerHTML = item.notes.map((n) => `<li>${n}</li>`).join("");
-        els.backdrop.classList.add("open");
-      }
-
-      function closeModal() { els.backdrop.classList.remove("open"); state.activeModule = null; }
-      function closeDrawer() { els.sidebar.classList.remove("open"); els.drawerBtn.setAttribute("aria-expanded", "false"); }
-
-      function resetFilters() {
-        state.axis = "all";
-        state.semester = "all";
-        state.query = "";
-        els.search.value = "";
-        els.semester.value = "all";
-        render();
-      }
-
-      els.search.addEventListener("input", (e) => { state.query = e.target.value; render(); });
-      els.semester.addEventListener("change", (e) => { state.semester = e.target.value; render(); });
-      els.reset.addEventListener("click", resetFilters);
-      els.themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-      els.printBtn.addEventListener("click", () => window.print());
-      els.modalPrintBtn.addEventListener("click", () => window.print());
-      els.drawerBtn.addEventListener("click", () => {
-        const isOpen = els.sidebar.classList.toggle("open");
-        els.drawerBtn.setAttribute("aria-expanded", String(isOpen));
-      });
-      els.closeModalBtn.addEventListener("click", closeModal);
-      els.backdrop.addEventListener("click", (e) => { if (e.target === els.backdrop) closeModal(); });
-
-      els.copyBtn.addEventListener("click", async () => {
-        if (!state.activeModule) return;
-        const m = state.activeModule;
-        const text = `${m.title} (${m.axisLabel} - ${m.semester})\n${m.summary}\n- ${m.notes.join("\n- ")}`;
-        try {
-          await navigator.clipboard.writeText(text);
-          els.copyBtn.textContent = "تم النسخ";
-          setTimeout(() => { els.copyBtn.textContent = "نسخ الملخص"; }, 1600);
-        } catch (_) {}
-      });
-
-      els.clearStorage.addEventListener("click", () => {
-        try {
-          localStorage.removeItem(STORAGE_KEYS.visit);
-          localStorage.removeItem(STORAGE_KEYS.theme);
-        } catch (_) {}
-        els.visitMeta.textContent = "تم مسح الذاكرة";
-      });
-
-      applyTheme(safeGet(STORAGE_KEYS.theme) === "dark" ? "dark" : "light");
-      initMeta();
-      render();
-    })();
+    setTheme(safeGet(KEY_T) || "dark");
+    metaHost.textContent = "النطاق: " + (location.hostname || "محلي");
+    const prev = safeGet(KEY_V);
+    metaVisit.textContent = prev ? "آخر زيارة: " + prev : "أول زيارة";
+    safeSet(KEY_V, new Date().toLocaleString("ar-DZ"));
+    render();
   </script>
 </body>
 </html>
