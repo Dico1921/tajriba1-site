@@ -1,221 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>زاد الحقوق — فهرس القضايا والمقاييس</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #090d16;
-      --panel: #111827;
-      --panel-2: #172033;
-      --ink: #e5e7eb;
-      --muted: #9ca3af;
-      --line: #263248;
-      --brand: #22d3ee;
-      --brand-2: #6366f1;
-      --ok: #10b981;
-    }
-    [data-theme="light"] {
-      --bg: #eef2f7;
-      --panel: #ffffff;
-      --panel-2: #f8fafc;
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: #cbd5e1;
-      --brand: #0284c7;
-      --brand-2: #4f46e5;
-      --ok: #059669;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "IBM Plex Sans Arabic", sans-serif;
-      background: radial-gradient(circle at 15% 0%, rgba(34,211,238,.12), transparent 40%), var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
-    .nav {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      padding: 14px 18px; border: 1px solid var(--line); border-radius: 18px;
-      background: var(--panel); position: sticky; top: 12px; z-index: 20;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; white-space: nowrap; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
-    .actions { display: flex; gap: 8px; }
-    button, select, input {
-      font-family: inherit; border-radius: 12px; border: 1px solid var(--line);
-      background: var(--panel-2); color: var(--ink); padding: 9px 13px; font-size: 13.5px;
-    }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border: none; }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 10px; scrollbar-width: none; }
-    .tab { white-space: nowrap; background: var(--panel); }
-    .tab.active { background: var(--brand); color: #061018; border-color: transparent; }
-    .bar { display: grid; grid-template-columns: 1fr 180px auto; gap: 10px; margin: 8px 0 16px; }
-    .table-box { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--line); font-size: 14px; }
-    th { color: var(--muted); font-size: 12.5px; background: var(--panel-2); }
-    tr:last-child td { border-bottom: none; }
-    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; background: rgba(34,211,238,.14); color: var(--brand); font-weight: 600; }
-    .tag.ok { background: rgba(16,185,129,.15); color: var(--ok); }
-    .drawer { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .drawer.open { display: flex; }
-    .sheet { width: min(640px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
-    .foot { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12.5px; }
-    @media (max-width: 720px) {
-      .bar { grid-template-columns: 1fr; }
-      th:nth-child(3), td:nth-child(3) { display: none; }
-    }
-    @media print {
-      .nav, .tabs, .bar, .foot, .drawer, .open-btn { display: none !important; }
-      body, .table-box, th, td { background: #fff !important; color: #000 !important; border-color: #ccc !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3b30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مراجع زاد الحقوق">
+<title>مراجع زاد الحقوق | جامعة التكوين المتواصل – مركز ديدوش مراد</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('zad-ref-theme')||localStorage.getItem('zad-theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{--bg:#f3f4f1;--card:#fff;--ink:#101a17;--mute:#56645f;--line:#dfe3de;--main:#0e5a48;--on:#fff;--brass:#c79a3b;--deep:#0a3b30;--gold:#e8c871;--shadow:0 1px 2px #0b2a2210,0 10px 28px -18px #0b2a2250;color-scheme:light}
+:root[data-theme=dark]{--bg:#0a100e;--card:#131c19;--ink:#ecf2ef;--mute:#9fb0a9;--line:#24332e;--main:#5fc4a5;--on:#06231b;--deep:#0d2a23;--shadow:0 10px 28px -18px #000;color-scheme:dark}
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+main section,.box,h2{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+main{padding-top:2px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{transition:transform .15s,border-color .15s,filter .15s}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{width:min(880px,100%);margin-inline:auto;padding-inline:16px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:2px solid var(--brass);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:8px;height:66px}
+.brand{flex:1;min-width:0;line-height:1.4;border-inline-start:4px solid var(--brass);padding-inline-start:12px}
+.brand h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1{font-size:1.15rem}
+.brand p{font-size:.68rem;opacity:.75}
+.icon{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff12;display:grid;place-items:center}
+h2{display:flex;align-items:center;gap:12px;font-size:1.1rem;margin-block:28px 14px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+[hidden]{display:none!important}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.progress{display:flex;align-items:center;gap:18px;padding:22px 18px;margin-top:18px;background:var(--deep);border-color:#ffffff14;color:#fff}
+.ring{flex:none;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),#ffffff24 0);display:grid;place-items:center}
+.ring b{width:74px;height:74px;border-radius:50%;background:var(--deep);display:grid;place-items:center;font-size:1.25rem}
+.progress div:last-child{min-width:0}
+.progress strong{font-size:1.1rem}
+.progress p{font-size:.84rem;opacity:.75}
+.row p{color:var(--mute);font-size:.86rem}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.book{position:relative;min-height:156px;display:flex;flex-direction:column;justify-content:flex-end;text-align:start;padding:16px 24px 14px 14px;border:0;border-radius:6px 14px 14px 6px;background:linear-gradient(160deg,#ffffff1f,#0000 45%,#00000040),var(--c);color:#fff;box-shadow:0 14px 24px -16px var(--c)}
+.book::before{content:"";position:absolute;inset-block:0;right:10px;width:3px;border-inline:1px solid var(--gold)}
+.book svg{position:absolute;top:16px;left:16px;width:30px;height:30px;color:var(--gold)}
+.book strong{font-size:1rem;line-height:1.5}
+.book small{font-size:.76rem;margin-top:8px;padding-top:8px;border-top:1px solid #ffffff33}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:18px 12px;scrollbar-width:none}
+.chip{flex:none;white-space:nowrap;padding:7px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.85rem}
+.chip[aria-pressed=true],.primary{background:var(--main);border-color:var(--main);color:var(--on);font-weight:700}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.tools input,.tools select,.btn{min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;padding-inline:16px}
+.tools input,.tools select{background:var(--bg)}
+.btn:not(.primary){background:var(--card)}
+.tools input{grid-column:1/-1;width:100%;font-size:16px}
+.count{color:var(--mute);font-size:.82rem;margin-block:12px}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.row{display:flex;flex-direction:column;padding:16px;min-width:0;border-inline-start:4px solid var(--c)}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.tag{white-space:nowrap;font-size:.72rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 9px}
+.done{margin-inline-start:auto;color:var(--main);font-weight:700;background:none;border:0}
+.by{font-size:.78rem!important}
+.row h3{font-size:1.05rem;margin-block:10px 4px;line-height:1.6}
+.end{display:flex;flex:1;align-items:flex-end;gap:12px}
+.end p{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.end .btn{flex:none;height:38px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 18px;border-style:dashed}
+.empty .btn{margin-top:12px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 16px;margin-bottom:12px}
+.set span{min-width:0}
+.set .btn{flex:none}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 30px -22px #000;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:.72rem;border-radius:10px}
+nav a svg{width:52px;height:30px;padding:4px 15px;border-radius:9px}
+nav a[aria-current]{color:var(--ink);font-weight:700}
+nav a[aria-current] svg{background:var(--main);color:var(--on)}
+dialog{border:0;background:var(--bg);color:var(--ink);width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:auto;overflow:hidden}
+dialog::backdrop{background:#04140fb3}
+dialog[open]{display:flex;flex-direction:column;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.top,.actions{display:flex;gap:8px;padding:10px 14px;background:var(--card);border-block:1px solid var(--line)}
+.top{justify-content:space-between;align-items:center;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:2px solid var(--brass)}
+.actions{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.actions .btn{white-space:nowrap;padding-inline:4px;font-size:.9rem}
+#open{grid-column:1/-1;display:grid;place-items:center;text-decoration:none;border-color:var(--brass)}
+.body{flex:1;overflow-y:auto;padding:22px 18px;overflow-wrap:anywhere}
+.body h3,#sheet h3{font-size:1.45rem;line-height:1.6;margin-block:14px 6px}
+.body h4,#sheet h4{margin-block:24px 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.body ol{list-style:none;counter-reset:n}
+.body li{counter-increment:n;display:flex;gap:12px;align-items:flex-start;padding:14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.body li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:8px;background:var(--main);color:var(--on);display:grid;place-items:center;font-size:.82rem;font-weight:700}
+#sheet ol{padding-inline-start:22px}
+#sheet li{margin-bottom:10px}
+@media(hover:hover){.book:hover{transform:translateY(-3px)}.btn:hover,.chip:hover,.icon:hover{border-color:var(--brass)}.primary:hover{filter:brightness(1.1)}nav a:hover{background:var(--bg)}}
+@media(min-width:720px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:minmax(0,1fr) 180px auto}.tools input{grid-column:auto}dialog{width:680px;height:84dvh;border-radius:18px}}
+@media(min-width:1024px){
+ body{padding-bottom:40px;padding-inline-start:220px}
+ header{margin-inline-start:-220px}
+ header .wrap{width:100%;padding-inline:24px}
+ nav{top:calc(68px + env(safe-area-inset-top,0px));inset-inline:0 auto;width:220px;display:flex;flex-direction:column;gap:6px;padding:18px 12px;border-top:0;border-inline-end:1px solid var(--line);box-shadow:none}
+ nav a{flex-direction:row;gap:12px;padding:10px 12px;font-size:.9rem}
+ nav a svg{width:30px}
+ nav a svg{padding:4px}
+ nav a[aria-current]{background:var(--bg)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sheet{display:none}
+@media print{
+ body::before{content:"مراجع زاد الحقوق — جامعة التكوين المتواصل – مركز ديدوش مراد";display:block;font-weight:700;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px}
+ :root,:root[data-theme=dark]{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--main:#000;--shadow:none}
+ header,nav,.chips,.tools,.count,.btn,dialog{display:none!important}
+ body{padding:0}
+ .progress{background:#fff;color:#000;border-color:#ccc}
+ .ring{display:none}
+ .list{display:block}
+ .row{break-inside:avoid;margin-bottom:8px}
+ body.one>*:not(#sheet){display:none!important}
+ body.one #sheet{display:block}
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
-      <div class="brand"><span class="dot"></span><span>زاد الحقوق · ديدوش مراد</span></div>
-      <div class="actions">
-        <button id="themeBtn" type="button">فاتح</button>
-        <button id="printBtn" class="primary" type="button">طباعة الفهرس</button>
-      </div>
-    </header>
-
-    <nav id="tabs" class="tabs" aria-label="المحاور"></nav>
-
-    <div class="bar">
-      <input id="q" type="search" placeholder="ابحث في المقاييس، المحاور، أو النقاط..." />
-      <select id="sem">
-        <option value="all">كل السداسيات</option>
-        <option value="S1">السداسي 1</option>
-        <option value="S2">السداسي 2</option>
-        <option value="S3">السداسي 3</option>
-      </select>
-      <button id="resetBtn" type="button">إعادة ضبط</button>
-    </div>
-
-    <div class="table-box">
-      <table>
-        <thead>
-          <tr>
-            <th>المقياس</th>
-            <th>المحور</th>
-            <th>التحديث</th>
-            <th>إجراء</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-
-    <footer class="foot">
-      <span id="metaHost"></span>
-      <span id="metaVisit"></span>
-      <button id="clearBtn" type="button">مسح الذاكرة</button>
-    </footer>
+<header><div class="wrap bar">
+ <div class="brand"><h1>مراجع زاد الحقوق</h1><p>جامعة التكوين المتواصل – مركز ديدوش مراد</p></div>
+ <button class="icon" id="theme" type="button" aria-label="تبديل المظهر"></button>
+ <button class="icon" id="printAll" type="button" aria-label="طباعة"></button>
+</div></header>
+<main class="wrap">
+ <section id="v-home">
+  <div class="box progress"><div class="ring" id="ring"><b id="pct"></b></div><div><strong id="ptext"></strong><p id="visit">أهلاً بك في أول زيارة.</p></div></div>
+  <h2>المواد</h2><div class="shelf" id="shelf"></div>
+  <h2 id="nh">واصل من هنا</h2><div class="list" id="next"></div>
+ </section>
+ <section id="v-refs" hidden>
+  <div class="chips" id="chips" role="group" aria-label="المحاور"></div>
+  <div class="tools">
+   <input id="q" type="search" placeholder="ابحث عن مرجع أو مؤلف أو مصطلح" aria-label="بحث">
+   <select id="sem" aria-label="السداسي"><option value="">كل السداسيات</option><option value="1">السداسي الأول</option><option value="2">السداسي الثاني</option></select>
+   <button class="btn" id="reset" type="button">إعادة ضبط</button>
   </div>
+  <p class="count" id="count" aria-live="polite"></p><div class="list" id="list"></div>
+ </section>
+ <section id="v-saved" hidden><h2>المراجع المحفوظة</h2><div class="list" id="favs"></div></section>
+ <section id="v-settings" hidden>
+  <h2>الإعدادات</h2>
+  <div class="box set"><span>المظهر الليلي أو النهاري</span><button class="btn" id="theme2" type="button">تبديل</button></div>
+  <div class="box set"><span>مسح المحفوظات والتقدّم وآخر زيارة</span><button class="btn" id="wipe" type="button">مسح الذاكرة</button></div>
+  <p class="count" id="msg" role="status">المراجع والملخصات للمراجعة ولا تغني عن المحاضرة والنص القانوني الساري.</p>
+ </section>
+</main>
+<nav id="nav" aria-label="التنقل"></nav>
+<dialog id="dlg" aria-labelledby="dt">
+ <div class="top"><button class="btn" id="close" type="button">رجوع</button><button class="btn" id="fav" type="button"></button></div>
+ <article class="body" id="dbody"></article>
+ <div class="actions"><a class="btn" id="open" target="_blank" rel="noopener noreferrer" hidden>فتح / تحميل المرجع</a><button class="btn primary" id="mark" type="button"></button><button class="btn" id="copy" type="button">نسخ</button><button class="btn" id="print" type="button">طباعة</button></div>
+</dialog>
+<div id="sheet"></div>
+<script>
+'use strict';
+const AXES={intro:['مدخل القانون','#1f4e6b'],const:['القانون الدستوري','#0e5a48'],jud:['التنظيم القضائي','#5a4630'],crim:['القانون الجنائي','#742c36']};
+/* لإضافة مرجع: L(id, title, sem, axis, summary, notes, {author, kind, url})
+   kind: كتاب | مطبوعة | قانون | اجتهاد قضائي | مذكرة | ملخص
+   url: رابط يبدأ بـ https:// أو يُترك فارغاً فيختفي زر الفتح. */
+const L=(id,title,sem,axis,summary,notes,m={})=>({id,title,sem,axis,summary,notes,updated:'2026-12-28',author:'زاد الحقوق',kind:'ملخص',url:'',...m});
+const DATA=[
+L('interp','تفسير القانون',1,'intro','تحديد معنى القاعدة القانونية ومداها عند غموضها أو نقصها أو تعارضها.',['أنواعه حسب الجهة: تشريعي وقضائي وفقهي.','من طرق الاستنتاج: القياس، ومفهوم المخالفة، ومن باب أولى.','النص الجنائي يفسَّر تفسيراً ضيقاً ولا يقاس عليه في التجريم.']),
+L('time','تطبيق القانون من حيث الزمان',1,'intro','حل التنازع بين قانون قديم وقانون جديد بالنسبة للوقائع والمراكز القانونية.',['الأصل عدم رجعية القانون (المادة 2 من القانون المدني).','الأثر الفوري: يسري الجديد من تاريخ نفاذه.','القانون الجنائي الأصلح للمتهم استثناء من عدم الرجعية.']),
+L('state','النظرية العامة للدولة',1,'const','مفهوم الدولة وأركانها وخصائصها وأشكالها.',['الأركان: الشعب والإقليم والسلطة السياسية.','من خصائصها: الشخصية المعنوية والسيادة.','من حيث الشكل: دولة بسيطة ودولة مركبة.']),
+L('constitution','النظرية العامة للدساتير',1,'const','مفهوم الدستور وأنواعه وأساليب وضعه وتعديله وسموه.',['المعيار الشكلي والمعيار الموضوعي في تعريف الدستور.','الدستور الجامد يتطلب لتعديله إجراءات أشد من التشريع العادي.','سمو الدستور تحميه الرقابة على دستورية القوانين.']),
+L('parties','الأحزاب السياسية',2,'const','تعريف الحزب السياسي ووظائفه وتصنيف الأنظمة الحزبية.',['من وظائفه: تأطير المواطنين والتنافس على السلطة بالوسائل السلمية.','الأنظمة: الحزب الواحد، الثنائية، التعددية.','راجع القانون العضوي الساري للأحزاب لشروط التأسيس.']),
+L('voting','أنماط الاقتراع في الجزائر',2,'const','طرق التصويت وتوزيع المقاعد وأثرها على التمثيل السياسي.',['الاقتراع بالأغلبية مقابل التمثيل النسبي.','الأمر 21-01 اعتمد في التشريعيات القائمة المفتوحة بتصويت تفضيلي دون مزج.','تحقق من آخر تعديل لقانون الانتخابات قبل الامتحان.']),
+L('courts','التنظيم القضائي الجزائري',1,'jud','مبادئ التنظيم القضائي وهياكل القضاء العادي والإداري.',['ازدواجية القضاء كرّسها دستور 1996.','العادي: المحاكم، المجالس القضائية، المحكمة العليا.','الإداري: المحاكم الإدارية، المحاكم الإدارية للاستئناف، مجلس الدولة.']),
+L('conflicts','محكمة التنازع',2,'jud','الهيئة التي تفصل في تنازع الاختصاص بين القضاء العادي والقضاء الإداري.',['أنشأها دستور 1996 ونظمها القانون العضوي 98-03.','تنازع إيجابي أو سلبي، إضافة إلى تناقض الأحكام.','قراراتها غير قابلة لأي طعن وملزمة للجهتين.']),
+L('criminal','ماهية القانون الجنائي',1,'crim','مجموعة القواعد التي تحدد الجرائم والعقوبات وتدابير الأمن.',['ينقسم إلى قسم عام وقسم خاص، ويكمّله قانون الإجراءات الجزائية.','مبدأ الشرعية: المادة 1 من قانون العقوبات.','لا يسري قانون العقوبات على الماضي إلا ما كان أقل شدة (المادة 2).'])
+];
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{const a=JSON.parse(get(k));return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}};
+const KEY={theme:'zad-ref-theme',visit:'zad-ref-visit',saved:'zad-ref-saved',read:'zad-ref-read'};
+const OLD=['zad-theme','zad-visit','zad-fav','zad-read','zad-last','zad_theme_v4','zad_visit_v4'];
+let fav=load(get(KEY.saved)===null?'zad-fav':KEY.saved),read=load(get(KEY.read)===null?'zad-read':KEY.read),axis='',cur=null,pushed=false,shown='';
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON={intro:'M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4zM12 7v14',const:'M3 9l9-5 9 5zM6 10v7M12 10v7M18 10v7M3 20h18',jud:'M12 3v18M7 21h10M4 7h16M7 7l-3 7h6zM17 7l-3 7h6z',crim:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'};
+const TABS={home:['الرئيسية','M4 11l8-7 8 7v9H4z'],refs:['المراجع','M5 6h14M5 12h14M5 18h9'],saved:['المحفوظة','M6 4h12v16l-6-4-6 4z'],settings:['الإعدادات','M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4']};
+const MOON='M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z',SUN='M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5';
+function themeIcon(){const dark=document.documentElement.dataset.theme==='dark';$('theme').innerHTML=svg(dark?SUN:MOON);$('theme').setAttribute('aria-label',dark?'التبديل إلى المظهر النهاري':'التبديل إلى المظهر الليلي')}
+themeIcon();
+$('printAll').innerHTML=svg('M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z');
+$('nav').innerHTML=Object.entries(TABS).map(([k,[n,d]])=>`<a href="#${k}" data-t="${k}">${svg(d)}${n}</a>`).join('');
+$('chips').innerHTML=[['',['الكل']],...Object.entries(AXES)].map(([k,[n]])=>`<button class="chip" type="button" data-a="${k}">${n}</button>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const link=d=>/^https?:\/\//i.test(d.url)?d.url:'';
+const tags=d=>`<div class="tags"><span class="tag">${esc(d.kind)}</span><span class="tag">السداسي ${d.sem}</span><span class="tag">${AXES[d.axis][0]}</span>${read.has(d.id)?'<span class="tag done">✓ رُوجع</span>':''}</div>`;
+const row=d=>`<article class="box row" style="--c:${AXES[d.axis][1]}">${tags(d)}<h3>${esc(d.title)}</h3><p class="by">${esc(d.author)}</p><div class="end"><p>${esc(d.summary)}</p><button class="btn primary" type="button" data-id="${d.id}">مطالعة</button></div></article>`;
+const empty=(t,b)=>`<div class="box empty"><p>${t}</p>${b}</div>`;
+const norm=s=>s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
 
-  <div id="drawer" class="drawer" role="dialog" aria-modal="true">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;gap:12px;align-items:start;">
-        <div>
-          <span id="dTag" class="tag"></span>
-          <h2 id="dTitle" style="margin:8px 0 6px;"></h2>
-        </div>
-        <button id="closeBtn" type="button">إغلاق</button>
-      </div>
-      <p id="dSummary" style="color:var(--muted);"></p>
-      <ul id="dNotes" style="padding-right:18px;line-height:1.9;"></ul>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
-        <button id="copyBtn" type="button">نسخ</button>
-        <button onclick="window.print()" class="primary" type="button">طباعة</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const DATA = [
-      { id: "civ", title: "الالتزامات والعقود", sem: "S3", axis: "القانون المدني", updated: "ديسمبر 2026", summary: "مصادر الالتزام، أركان العقد، الجزاءات المدنية، والمسؤولية التقصيرية.", notes: ["البطلان المطلق والنسبي.", "المسؤولية العقدية مقابل التقصيرية.", "التنفيذ العيني والتعويض."] },
-      { id: "adm", title: "القانون الإداري", sem: "S2", axis: "القانون العام", updated: "نوفمبر 2026", summary: "المرافق العامة، الضبط الإداري، والقرارات الإدارية.", notes: ["أركان القرار الإداري.", "مبادئ المرفق العام.", "الرقابة القضائية."] },
-      { id: "com", title: "التعليق على القرارات والأحكام", sem: "S3", axis: "المنهجية", updated: "ديسمبر 2026", summary: "تحليل النصوص القضائية من الوقائع إلى التأصيل القانوني.", notes: ["ملخص الوقائع والإجراءات.", "تحديد الإشكال القانوني.", "خطة التعليق المتوازنة."] },
-      { id: "con", title: "القانون الدستوري والنظم السياسية", sem: "S1", axis: "القانون العام", updated: "أكتوبر 2026", summary: "سمو الدستور، الفصل بين السلطات، والرقابة الدستورية.", notes: ["تعديل الدساتير.", "العلاقة بين السلطات.", "الضمانات الدستورية."] }
-    ];
-    const AXES = ["الكل", "القانون المدني", "القانون العام", "المنهجية"];
-    const KEY_T = "zad_theme_v4", KEY_V = "zad_visit_v4";
-    let state = { axis: "الكل", sem: "all", q: "", cur: null };
-
-    const safeGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
-    const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-
-    function setTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      themeBtn.textContent = t === "dark" ? "فاتح" : "داكن";
-      safeSet(KEY_T, t);
-    }
-
-    function renderTabs() {
-      tabs.innerHTML = AXES.map(a => `<button class="tab ${state.axis === a ? "active" : ""}" data-a="${a}">${a}</button>`).join("");
-      tabs.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.axis = b.dataset.a; render(); });
-    }
-
-    function render() {
-      renderTabs();
-      const q = state.q.trim().toLowerCase();
-      const list = DATA.filter(d =>
-        (state.axis === "الكل" || d.axis === state.axis) &&
-        (state.sem === "all" || d.sem === state.sem) &&
-        (!q || `${d.title} ${d.axis} ${d.summary} ${d.notes.join(" ")}`.toLowerCase().includes(q))
-      );
-      rows.innerHTML = list.length ? list.map(d => `
-        <tr>
-          <td><strong>${d.title}</strong> <span class="tag ok">${d.sem}</span></td>
-          <td><span class="tag">${d.axis}</span></td>
-          <td style="color:var(--muted)">${d.updated}</td>
-          <td><button class="open-btn" data-id="${d.id}">مطالعة</button></td>
-        </tr>
-      `).join("") : `<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--muted)">لا توجد نتائج مطابقة</td></tr>`;
-      rows.querySelectorAll(".open-btn").forEach(b => b.onclick = () => openDrawer(b.dataset.id));
-    }
-
-    function openDrawer(id) {
-      const d = DATA.find(x => x.id === id); if (!d) return;
-      state.cur = d;
-      dTag.textContent = `${d.axis} · ${d.sem}`;
-      dTitle.textContent = d.title;
-      dSummary.textContent = d.summary;
-      dNotes.innerHTML = d.notes.map(n => `<li>${n}</li>`).join("");
-      drawer.classList.add("open");
-    }
-
-    q.oninput = e => { state.q = e.target.value; render(); };
-    sem.onchange = e => { state.sem = e.target.value; render(); };
-    resetBtn.onclick = () => { state.axis = "الكل"; state.sem = "all"; state.q = ""; q.value = ""; sem.value = "all"; render(); };
-    themeBtn.onclick = () => setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
-    printBtn.onclick = () => window.print();
-    closeBtn.onclick = () => drawer.classList.remove("open");
-    drawer.onclick = e => { if (e.target === drawer) drawer.classList.remove("open"); };
-    copyBtn.onclick = async () => {
-      if (!state.cur) return;
-      const d = state.cur;
-      await navigator.clipboard?.writeText(`${d.title}\n${d.summary}\n- ${d.notes.join("\n- ")}`);
-      copyBtn.textContent = "تم النسخ";
-      setTimeout(() => copyBtn.textContent = "نسخ", 1400);
-    };
-    clearBtn.onclick = () => { try { localStorage.removeItem(KEY_T); localStorage.removeItem(KEY_V); } catch {} metaVisit.textContent = "تم مسح الذاكرة"; };
-
-    setTheme(safeGet(KEY_T) || "dark");
-    metaHost.textContent = "النطاق: " + (location.hostname || "محلي");
-    const prev = safeGet(KEY_V);
-    metaVisit.textContent = prev ? "آخر زيارة: " + prev : "أول زيارة";
-    safeSet(KEY_V, new Date().toLocaleString("ar-DZ"));
-    render();
-  </script>
+function render(){
+ const done=DATA.filter(d=>read.has(d.id)).length,p=Math.round(done/DATA.length*100);
+ $('ring').style.setProperty('--p',p);$('pct').textContent=p+'%';
+ $('ptext').textContent=`راجعت ${done} من ${DATA.length} مراجع`;
+ $('shelf').innerHTML=Object.entries(AXES).map(([k,[n,c]])=>{const l=DATA.filter(d=>d.axis===k);return `<button class="book" type="button" data-b="${k}" style="--c:${c}">${svg(ICON[k])}<strong>${n}</strong><small>راجعت ${l.filter(d=>read.has(d.id)).length} من ${l.length}</small></button>`}).join('');
+ const next=DATA.filter(d=>!read.has(d.id)).slice(0,2);
+ $('nh').hidden=!next.length;$('next').innerHTML=next.map(row).join('');
+ const q=norm($('q').value),s=$('sem').value;
+ const list=DATA.filter(d=>(!axis||d.axis===axis)&&(!s||d.sem==s)&&norm([d.title,d.author,d.kind,d.summary,...d.notes].join(' ')).includes(q));
+ $('count').textContent=`عدد النتائج: ${list.length} من ${DATA.length}`;
+ $('list').innerHTML=list.map(row).join('')||empty('لا توجد نتائج. جرّب كلمة أخرى.','<button class="btn primary" type="button" data-reset>عرض كل المراجع</button>');
+ $('favs').innerHTML=DATA.filter(d=>fav.has(d.id)).map(row).join('')||empty('لم تحفظ أي مرجع بعد. افتح مرجعاً واضغط «حفظ المرجع».','');
+ [...$('chips').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===axis));
+}
+function state(){
+ $('fav').textContent=fav.has(cur.id)?'إزالة من المحفوظة':'حفظ المرجع';
+ $('mark').textContent=read.has(cur.id)?'إلغاء المراجعة':'تمت المراجعة';
+}
+function route(){
+ const h=location.hash.slice(1),d=DATA.find(x=>'l-'+x.id===h);
+ if(d){
+  cur=d;$('dbody').innerHTML=`${tags(d)}<h3 id="dt">${esc(d.title)}</h3><p><strong>المؤلف / الجهة:</strong> ${esc(d.author)}<br><strong>نوع المرجع:</strong> ${esc(d.kind)}<br><strong>آخر تحديث:</strong> ${esc(d.updated)}</p><p>${esc(d.summary)}</p><h4>نقاط المراجعة</h4><ol>${d.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ol>`;
+  $('copy').textContent='نسخ';state();
+  $('open').hidden=!link(d);if(link(d))$('open').href=link(d);else $('open').removeAttribute('href');
+  if(!$('dlg').open)$('dlg').showModal();
+  $('dbody').scrollTop=0;return;
+ }
+ if($('dlg').open)$('dlg').close();
+ const tab=TABS[h]?h:'home';
+ if(shown&&shown!==tab)scrollTo(0,0);
+ shown=tab;
+ Object.keys(TABS).forEach(k=>$('v-'+k).hidden=k!==tab);
+ [...$('nav').children].forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+const back=()=>{if(pushed){pushed=false;history.back()}else{location.replace('#home')}};
+const reset=()=>{axis='';$('q').value='';$('sem').value='';render()};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.id){pushed=true;location.hash='l-'+b.dataset.id}
+ else if(b.dataset.b){reset();axis=b.dataset.b;render();location.hash='refs';scrollTo(0,0)}
+ else if('a' in b.dataset){axis=b.dataset.a;render()}
+ else if('reset' in b.dataset||b.id==='reset')reset();
+});
+$('q').oninput=$('sem').onchange=render;
+addEventListener('hashchange',route);
+$('close').onclick=back;
+$('dlg').oncancel=e=>{e.preventDefault();back()};
+const toggle=(s,k)=>{s.has(cur.id)?s.delete(cur.id):s.add(cur.id);set(k,JSON.stringify([...s]));state();render()};
+$('fav').onclick=()=>toggle(fav,KEY.saved);
+$('mark').onclick=()=>toggle(read,KEY.read);
+$('copy').onclick=async()=>{
+ const text=['مراجع زاد الحقوق',cur.title,'المؤلف / الجهة: '+cur.author,'نوع المرجع: '+cur.kind,`السداسي ${cur.sem} · ${AXES[cur.axis][0]}`,'',cur.summary,'',...cur.notes.map(n=>'• '+n),...(link(cur)?['','الرابط: '+link(cur)]:[]),'','جامعة التكوين المتواصل – مركز ديدوش مراد'].join('\n');
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+  const a=document.createElement('textarea');a.value=text;$('dlg').append(a);a.select();
+  try{ok=document.execCommand('copy')}catch(x){}a.remove();
+ }
+ $('copy').textContent=ok?'تم النسخ':'تعذّر النسخ';
+};
+addEventListener('beforeprint',()=>{const one=$('dlg').open;document.body.classList.toggle('one',one);$('sheet').innerHTML=one?$('dbody').innerHTML:''});
+addEventListener('afterprint',()=>document.body.classList.remove('one'));
+$('print').onclick=$('printAll').onclick=()=>print();
+$('theme').onclick=$('theme2').onclick=()=>{const r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;set(KEY.theme,t);themeIcon()};
+const last=Number(get(KEY.visit)||get('zad-visit'));
+if(last)$('visit').textContent='آخر زيارة: '+new Date(last).toLocaleDateString('ar-DZ',{dateStyle:'long'});
+set(KEY.visit,Date.now());
+$('wipe').onclick=()=>{try{[...Object.values(KEY),...OLD].forEach(k=>localStorage.removeItem(k))}catch(e){}fav.clear();read.clear();delete document.documentElement.dataset.theme;$('visit').textContent='';themeIcon();render();$('msg').textContent='مُسحت الذاكرة المحفوظة على هذا الجهاز.'};
+render();route();
+</script>
 </body>
 </html>
