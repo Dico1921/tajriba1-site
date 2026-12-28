@@ -3,49 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>زاد الحقوق — مكتب المطالعة القانونية</title>
+  <title>زاد الحقوق — المنصة القانونية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #f6f3ec;
+      --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-alt: #efeae0;
-      --ink: #17191c;
-      --muted: #575c66;
-      --primary: #142c4c;
-      --primary-soft: rgba(20, 44, 76, 0.08);
-      --accent: #a86b18;
-      --accent-soft: rgba(168, 107, 24, 0.12);
-      --border: #dfd8ca;
-      --ok: #1b6b4a;
-      --ok-soft: rgba(27, 107, 74, 0.12);
-      --shadow: 0 10px 30px rgba(20, 44, 76, 0.07);
-      --radius: 14px;
+      --surface-subtle: #eef2f6;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-soft: rgba(15, 76, 129, 0.09);
+      --accent: #0ea5e9;
+      --accent-soft: rgba(14, 165, 233, 0.12);
+      --border: #e2e8f0;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
     }
 
     [data-theme="dark"] {
-      --bg: #0f141c;
-      --surface: #161e29;
-      --surface-alt: #1d2735;
-      --ink: #eef2f6;
-      --muted: #a6b2c2;
-      --primary: #6ea2d8;
-      --primary-soft: rgba(110, 162, 216, 0.14);
-      --accent: #e0a954;
-      --accent-soft: rgba(224, 169, 84, 0.15);
-      --border: #2a3748;
-      --ok: #4cc38a;
-      --ok-soft: rgba(76, 195, 138, 0.14);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --bg: #0b111b;
+      --surface: #121b29;
+      --surface-subtle: #1a2538;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.15);
+      --border: #243247;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -53,13 +52,9 @@
       background: var(--bg);
       color: var(--ink);
       font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-      line-height: 1.75;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    h1, h2, h3, .brand-title {
-      font-family: "Amiri", "IBM Plex Sans Arabic", serif;
-      line-height: 1.35;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     /* Topbar */
@@ -67,26 +62,19 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--surface);
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
-    }
-
-    .topbar::after {
-      content: "";
-      display: block;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
     }
 
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand {
@@ -96,25 +84,24 @@
       min-width: 0;
     }
 
-    .seal {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--primary);
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       display: grid;
       place-items: center;
-      font-family: "Amiri", serif;
-      font-size: 20px;
+      font-weight: 700;
+      font-size: 17px;
       flex-shrink: 0;
-      border: 1px solid var(--accent);
     }
 
     .brand-title {
       margin: 0;
-      font-size: 22px;
-      color: var(--primary);
+      font-size: 18px;
       font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     .brand-sub {
@@ -138,8 +125,8 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      padding: 8px 13px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -147,7 +134,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: 0.18s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
 
     .btn:hover {
@@ -155,33 +142,32 @@
       background: var(--primary-soft);
     }
 
+    .btn:active { transform: scale(0.98); }
+
     .btn-primary {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
-      background: var(--primary);
-    }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
 
     .drawer-toggle { display: none; }
 
-    /* Layout */
+    /* Shell */
     .shell {
-      max-width: 1220px;
-      margin: 22px auto 56px;
-      padding: 0 18px;
+      max-width: 1240px;
+      margin: 26px auto 64px;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: 275px minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 26px;
       align-items: start;
     }
 
     .sidebar {
       position: sticky;
-      top: 86px;
+      top: 84px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -191,16 +177,17 @@
 
     .sidebar h2 {
       margin: 0 0 12px;
-      font-size: 19px;
-      color: var(--primary);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     .filter-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .filter-btn {
@@ -209,32 +196,30 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--ink);
-      padding: 9px 12px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
       font-family: inherit;
       font-size: 14px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
-    .filter-btn:hover {
-      background: var(--primary-soft);
-    }
+    .filter-btn:hover { background: var(--surface-subtle); }
 
     .filter-btn.active {
       background: var(--primary-soft);
-      border-color: var(--primary);
       color: var(--primary);
       font-weight: 700;
     }
 
     .pill-count {
       font-size: 12px;
-      padding: 1px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--surface-alt);
+      background: var(--surface-subtle);
       color: var(--muted);
     }
 
@@ -242,17 +227,16 @@
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
-    /* Main desk */
+    /* Hero */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-right: 5px solid var(--accent);
       border-radius: var(--radius);
-      padding: 22px 24px;
+      padding: 24px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
@@ -268,14 +252,15 @@
 
     .hero h1 {
       margin: 0;
-      font-size: 30px;
-      color: var(--primary);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     .controls {
@@ -287,17 +272,19 @@
     .input {
       width: 100%;
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14.5px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .input:focus {
-      outline: 2px solid var(--primary-soft);
+      outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .toolbar-meta {
@@ -307,7 +294,7 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -322,34 +309,34 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
     }
 
     .card-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .badge {
       font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-weight: 600;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--primary);
     }
 
     .badge-ok {
@@ -359,13 +346,13 @@
 
     .card h3 {
       margin: 0 0 6px;
-      font-size: 21px;
-      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
     }
 
     .card p {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
     }
 
@@ -388,9 +375,8 @@
       text-align: center;
     }
 
-    /* Footer */
     .footer-bar {
-      margin-top: 24px;
+      margin-top: 26px;
       padding: 14px 18px;
       border-radius: var(--radius);
       background: var(--surface);
@@ -398,16 +384,18 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       font-size: 12.5px;
       color: var(--muted);
     }
 
-    /* Drawer / Modal */
+    /* Modal */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 13, 20, 0.55);
+      background: rgba(2, 6, 23, 0.6);
+      backdrop-filter: blur(6px);
       z-index: 60;
       display: none;
       align-items: center;
@@ -423,7 +411,7 @@
       overflow: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 20px;
       padding: 24px;
       box-shadow: var(--shadow);
     }
@@ -440,8 +428,8 @@
 
     .modal-head h2 {
       margin: 0;
-      font-size: 26px;
-      color: var(--primary);
+      font-size: 22px;
+      font-weight: 700;
     }
 
     .checklist {
@@ -458,13 +446,9 @@
       justify-content: flex-end;
     }
 
-    /* Mobile Drawer */
     @media (max-width: 900px) {
       .drawer-toggle { display: inline-flex; }
-      .shell {
-        grid-template-columns: 1fr;
-        margin-top: 16px;
-      }
+      .shell { grid-template-columns: 1fr; margin-top: 16px; }
       .sidebar {
         position: fixed;
         top: 0;
@@ -488,7 +472,7 @@
       }
       body { background: #fff; color: #000; }
       .shell { display: block; margin: 0; padding: 0; }
-      .card, .hero { box-shadow: none; border-color: #ccc; break-inside: avoid; }
+      .card, .hero { box-shadow: none; border-color: #cbd5e1; break-inside: avoid; }
     }
   </style>
 </head>
@@ -496,7 +480,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="seal" aria-hidden="true">ز</div>
+        <div class="mark" aria-hidden="true">ز</div>
         <div>
           <h1 class="brand-title">زاد الحقوق</h1>
           <p class="brand-sub">جامعة التكوين المتواصل – مركز ديدوش مراد</p>
@@ -504,25 +488,19 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="drawerBtn" class="btn drawer-toggle" type="button" aria-expanded="false">
-          المحاور
-        </button>
-        <button id="themeBtn" class="btn" type="button" aria-label="تبديل المظهر">
-          الوضع الليلي
-        </button>
-        <button id="printBtn" class="btn btn-primary" type="button">
-          طباعة
-        </button>
+        <button id="drawerBtn" class="btn drawer-toggle" type="button" aria-expanded="false">المحاور</button>
+        <button id="themeBtn" class="btn" type="button" aria-label="تبديل المظهر">داكن</button>
+        <button id="printBtn" class="btn btn-primary" type="button">طباعة</button>
       </div>
     </div>
   </header>
 
   <div class="shell">
     <aside id="sidebar" class="sidebar" aria-label="تصفية المقاييس">
-      <h2>فهرس المحاور</h2>
+      <h2>المحاور</h2>
       <div id="filterList" class="filter-list"></div>
       <div class="sidebar-note">
-        المرجعية: اعتماد المطبوعات والمحاضرات الرسمية للدفعة مع تحديث تدريجي للملخصات.
+        فهرس رقمي سريع للمقاييس والمطبوعات والأنشطة التطبيقية.
       </div>
     </aside>
 
@@ -530,10 +508,10 @@
       <section class="hero">
         <div class="hero-top">
           <div>
-            <h1>مكتب المطالعة القانونية</h1>
-            <p>فهرسة منظمة للمقاييس، المطبوعات، ومنهجية التعليق على القرارات والأحكام.</p>
+            <h1>مركز المطالعة القانونية</h1>
+            <p>وصول فوري للمحاضرات، الملخصات، ومنهجية التعليق على القرارات والأحكام.</p>
           </div>
-          <span class="badge badge-ok">بوابة نشطة</span>
+          <span class="badge badge-ok">محدّث</span>
         </div>
 
         <div class="controls">
@@ -541,7 +519,7 @@
             id="searchInput"
             class="input"
             type="search"
-            placeholder="ابحث بالمقياس، السداسي، أو محور المراجعة..."
+            placeholder="ابحث بمقياس، سداسي، أو محور..."
             aria-label="بحث في المقاييس"
           />
           <select id="semesterSelect" class="input" aria-label="تصفية حسب السداسي">
@@ -564,7 +542,7 @@
       <footer class="footer-bar">
         <span id="hostMeta">النطاق: —</span>
         <span id="visitMeta">آخر زيارة: —</span>
-        <button id="clearStorageBtn" class="btn" type="button">مسح ذاكرة الجلسة</button>
+        <button id="clearStorageBtn" class="btn" type="button">مسح الذاكرة</button>
       </footer>
     </main>
   </div>
@@ -579,11 +557,11 @@
         <button id="closeModalBtn" class="btn" type="button">إغلاق</button>
       </div>
       <p id="modalSummary"></p>
-      <h3>محاور المراجعة المركزة</h3>
+      <h3>نقاط المراجعة</h3>
       <ul id="modalNotes" class="checklist"></ul>
       <div class="modal-actions">
         <button id="copyBtn" class="btn" type="button">نسخ الملخص</button>
-        <button id="modalPrintBtn" class="btn btn-primary" type="button">طباعة المقياس</button>
+        <button id="modalPrintBtn" class="btn btn-primary" type="button">طباعة</button>
       </div>
     </div>
   </div>
@@ -599,7 +577,7 @@
           axisLabel: "القانون المدني",
           status: "محدّث",
           updatedAt: "ديسمبر 2026",
-          summary: "دراسة مصادر الالتزام، أركان العقد، الجزاءات المدنية، وأحكام المسؤولية التقصيرية.",
+          summary: "مصادر الالتزام، أركان العقد، الجزاءات المدنية، والمسؤولية التقصيرية.",
           notes: [
             "التمييز بين البطلان المطلق والنسبي وآثارهما.",
             "شروط قيام المسؤولية العقدية مقارنة بالمسؤولية التقصيرية.",
@@ -614,10 +592,10 @@
           axisLabel: "القانون العام",
           status: "محدّث",
           updatedAt: "نوفمبر 2026",
-          summary: "تنظيم النشاط الإداري عبر المرافق العامة والضبط الإداري والقرارات الإدارية.",
+          summary: "المرافق العامة، الضبط الإداري، والقرارات الإدارية.",
           notes: [
             "أركان القرار الإداري وحالات عيب المشروعية.",
-            "مبادئ سير المرفق العام (الاستمرارية، المساواة، القابلية للتعديل).",
+            "مبادئ سير المرفق العام وضمانات الانتفاع.",
             "حدود الضبط الإداري والرقابة القضائية."
           ]
         },
@@ -629,11 +607,11 @@
           axisLabel: "المنهجية والأنشطة",
           status: "قيد الإثراء",
           updatedAt: "ديسمبر 2026",
-          summary: "منهجية تحليل النصوص القضائية من استخلاص الوقائع إلى المناقشة القانونية والتأصيل.",
+          summary: "تحليل النصوص القضائية من استخلاص الوقائع إلى المناقشة والتأصيل.",
           notes: [
-            "صياغة ملخص الوقائع والإجراءات دون إخلال بالتسلسل الزمني.",
-            "تحديد الإشكال القانوني بدقة وربطه بموقف الجهة القضائية.",
-            "بناء خطة تعليق متوازنة بين العرض النظري والتطبيق العملي."
+            "صياغة ملخص الوقائع والإجراءات بتسلسل دقيق.",
+            "تحديد الإشكال القانوني وربطه بموقف الجهة القضائية.",
+            "بناء خطة تعليق متوازنة بين النظرية والتطبيق."
           ]
         },
         {
@@ -644,7 +622,7 @@
           axisLabel: "القانون العام",
           status: "محدّث",
           updatedAt: "أكتوبر 2026",
-          summary: "مبادئ سمو الدستور، الفصل بين السلطات، وآليات الرقابة الدستورية.",
+          summary: "سمو الدستور، الفصل بين السلطات، وآليات الرقابة الدستورية.",
           notes: [
             "أساليب نشأة وتعديل الدساتير.",
             "العلاقة بين السلطتين التنفيذية والتشريعية.",
@@ -660,17 +638,8 @@
         { key: "methodology", label: "المنهجية والأنشطة" }
       ];
 
-      const STORAGE_KEYS = {
-        theme: "zad_theme_v2",
-        visit: "zad_last_visit_v2"
-      };
-
-      const state = {
-        axis: "all",
-        semester: "all",
-        query: "",
-        activeModule: null
-      };
+      const STORAGE_KEYS = { theme: "zad_theme_v3", visit: "zad_last_visit_v3" };
+      const state = { axis: "all", semester: "all", query: "", activeModule: null };
 
       const els = {
         filterList: document.getElementById("filterList"),
@@ -697,18 +666,13 @@
         modalPrintBtn: document.getElementById("modalPrintBtn")
       };
 
-      function safeGet(key) {
-        try { return localStorage.getItem(key); } catch (_) { return null; }
-      }
-
-      function safeSet(key, val) {
-        try { localStorage.setItem(key, val); } catch (_) {}
-      }
+      const safeGet = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+      const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
 
       function applyTheme(theme) {
         const dark = theme === "dark";
         document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-        els.themeBtn.textContent = dark ? "الوضع النهاري" : "الوضع الليلي";
+        els.themeBtn.textContent = dark ? "فاتح" : "داكن";
         safeSet(STORAGE_KEYS.theme, dark ? "dark" : "light");
       }
 
@@ -725,9 +689,8 @@
           const count = axis.key === "all"
             ? MODULES.length
             : MODULES.filter((m) => m.axis === axis.key).length;
-          const active = state.axis === axis.key ? "active" : "";
           return `
-            <button class="filter-btn ${active}" type="button" data-axis="${axis.key}">
+            <button class="filter-btn ${state.axis === axis.key ? "active" : ""}" type="button" data-axis="${axis.key}">
               <span>${axis.label}</span>
               <span class="pill-count">${count}</span>
             </button>
@@ -749,8 +712,7 @@
           const matchAxis = state.axis === "all" || m.axis === state.axis;
           const matchSem = state.semester === "all" || m.semester === state.semester;
           const haystack = `${m.title} ${m.axisLabel} ${m.summary} ${m.notes.join(" ")}`.toLowerCase();
-          const matchQuery = !q || haystack.includes(q);
-          return matchAxis && matchSem && matchQuery;
+          return matchAxis && matchSem && (!q || haystack.includes(q));
         });
       }
 
@@ -759,18 +721,17 @@
         const items = getFilteredModules();
         const axisObj = AXES.find((a) => a.key === state.axis);
         els.activeState.textContent = "المحور: " + (axisObj ? axisObj.label : "الكل");
-        els.resultsCount.textContent = `عدد المقاييس المطابقة: ${items.length} من ${MODULES.length}`;
+        els.resultsCount.textContent = `النتائج: ${items.length} من ${MODULES.length}`;
 
         if (!items.length) {
           els.grid.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1;">
               <h3>لا توجد نتائج مطابقة</h3>
-              <p>جرّب عبارة بحث أخرى أو أعد ضبط المحاور والسداسي.</p>
-              <button id="emptyResetBtn" class="btn btn-primary" type="button">إعادة ضبط الفلاتر</button>
+              <p>جرّب كلمة أخرى أو أعد ضبط الفلاتر.</p>
+              <button id="emptyResetBtn" class="btn btn-primary" type="button">إعادة ضبط</button>
             </div>
           `;
-          const emptyReset = document.getElementById("emptyResetBtn");
-          if (emptyReset) emptyReset.addEventListener("click", resetFilters);
+          document.getElementById("emptyResetBtn")?.addEventListener("click", resetFilters);
           return;
         }
 
@@ -785,8 +746,8 @@
               <p>${m.summary}</p>
             </div>
             <div class="card-footer">
-              <span>تحديث: ${m.updatedAt}</span>
-              <button class="btn" type="button" data-open="${m.id}">مطالعة</button>
+              <span>${m.updatedAt}</span>
+              <button class="btn" type="button" data-open="${m.id}">فتح</button>
             </div>
           </article>
         `).join("");
@@ -811,15 +772,8 @@
         els.backdrop.classList.add("open");
       }
 
-      function closeModal() {
-        els.backdrop.classList.remove("open");
-        state.activeModule = null;
-      }
-
-      function closeDrawer() {
-        els.sidebar.classList.remove("open");
-        els.drawerBtn.setAttribute("aria-expanded", "false");
-      }
+      function closeModal() { els.backdrop.classList.remove("open"); state.activeModule = null; }
+      function closeDrawer() { els.sidebar.classList.remove("open"); els.drawerBtn.setAttribute("aria-expanded", "false"); }
 
       function resetFilters() {
         state.axis = "all";
@@ -830,35 +784,18 @@
         render();
       }
 
-      els.search.addEventListener("input", (e) => {
-        state.query = e.target.value;
-        render();
-      });
-
-      els.semester.addEventListener("change", (e) => {
-        state.semester = e.target.value;
-        render();
-      });
-
+      els.search.addEventListener("input", (e) => { state.query = e.target.value; render(); });
+      els.semester.addEventListener("change", (e) => { state.semester = e.target.value; render(); });
       els.reset.addEventListener("click", resetFilters);
-
-      els.themeBtn.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme");
-        applyTheme(current === "dark" ? "light" : "dark");
-      });
-
+      els.themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
       els.printBtn.addEventListener("click", () => window.print());
       els.modalPrintBtn.addEventListener("click", () => window.print());
-
       els.drawerBtn.addEventListener("click", () => {
         const isOpen = els.sidebar.classList.toggle("open");
         els.drawerBtn.setAttribute("aria-expanded", String(isOpen));
       });
-
       els.closeModalBtn.addEventListener("click", closeModal);
-      els.backdrop.addEventListener("click", (e) => {
-        if (e.target === els.backdrop) closeModal();
-      });
+      els.backdrop.addEventListener("click", (e) => { if (e.target === els.backdrop) closeModal(); });
 
       els.copyBtn.addEventListener("click", async () => {
         if (!state.activeModule) return;
@@ -876,7 +813,7 @@
           localStorage.removeItem(STORAGE_KEYS.visit);
           localStorage.removeItem(STORAGE_KEYS.theme);
         } catch (_) {}
-        els.visitMeta.textContent = "تم مسح ذاكرة الجلسة";
+        els.visitMeta.textContent = "تم مسح الذاكرة";
       });
 
       applyTheme(safeGet(STORAGE_KEYS.theme) === "dark" ? "dark" : "light");
